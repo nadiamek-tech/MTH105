@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/pilot-login.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>MTH 105 · Professor resources</title>
@@ -439,7 +440,7 @@ home(m){ const now=new Date(), START=new Date('2026-08-31T00:00:00+04:00'), wk=M
   const ST=G&&G.students?G.students.filter(s=>s.items&&Object.keys(s.items).length):[], SECS=[...new Set(ST.map(s=>s.sec))].sort();
   const col=p=>p>=70?'#2b8a3e':p>=55?'#e8a200':'#d9480f', bg=p=>`color-mix(in srgb,${col(p)} ${Math.round(18+(100-p)*0.25)}%,transparent)`;
   let sec=sessionStorage.getItem('prof-db-sec')||'All';
-  m.innerHTML=`<section class="dh"><div><p class="db-eyebrow">MTH 105 · Introduction to Statistics · Fall 2026</p><h1>${hello}, Eng. Nadia</h1>
+  m.innerHTML=`<section class="dh"><div><p class="db-eyebrow">MTH 105 · Introduction to Statistics · Fall 2026</p><h1>${hello}, Nadia</h1>
       <div class="dh-meta"><span>Week <b>${wk}</b> of 16</span>${next?`<span class="cd"><b>${days}</b> days to ${esc(next.a.name)}</span>`:''}<span>${G?`${G.n} midterm papers graded`:''}</span></div></div>
       <div class="dh-today">${L[cw]?`<small>This week · ${esc(L[cw].clo)}</small><b>${esc(L[cw].title)}</b><span>${L[cw].topics.length} topics · ${L[cw].inClass?L[cw].inClass.items.length:0} board exercises</span><p><button class="pf-btn main" data-run="${cw}">▶ Run the class</button> <button class="pf-btn" data-plan="${cw}">Plan</button></p>`:''}</div></section>
     <div class="slicer" role="group" aria-label="Filter by section"><span>Section</span>${['All',...SECS].map(s=>`<button class="bi-chip" data-sec="${s}" aria-pressed="${s===sec}">${s}</button>`).join('')}<em>filters every panel below</em></div>
