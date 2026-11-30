@@ -18,12 +18,12 @@
 <body>
 <script src="assets/supports.js?v=202610231305"></script>
 <script src="assets/course.js?v=202611181430"></script>
-<script src="assets/stats.js?v=202611190945"></script>
+<script src="assets/stats.js?v=202611301200"></script>
 <script src="assets/concept.js?v=202610231305"></script>
 <script src="assets/decode.js?v=202610231305"></script>
 <script src="assets/professor.js?v=202611181430"></script>
 <script src="assets/keywords.js?v=202610231305"></script>
-<script src="assets/lesson.js?v=202611191030"></script>
+<script src="assets/lesson.js?v=202611301200"></script>
 <script src="assets/pad.js?v=202610231305"></script>
 <script src="assets/calc.js?v=202610231305"></script>
 <script src="assets/casio.js?v=202610231305"></script>
@@ -50,16 +50,13 @@ const bMake=gs=>{ const rep=[]; const g2=gs.map(g=>{ if(!g.calc||!g.calc[0].spli
     const ch=bWrap(g.calc[0]), id=bK++, ph=ch.map((c,i)=>`Q${id}Z${i}`.padEnd(21,'Z')); rep.push([ph,ch,g.calc[0],ph.join('+')]); return Object.assign({},g,{calc:[ph.join('+'),g.calc[1]]}); });
   let h=BD.make(g2); rep.forEach(([ph,ch,real,fake])=>{ h=h.replace(`Calculator: ${fake} =`,`Calculator: ${real} =`); ph.forEach((p,i)=>{ h=h.replace(p+(i<ph.length-1?'+':''),ch[i]); }); }); return h; };
 const bT=BA.steps, bM=(...ps)=>ps.map(p=>Array.isArray(p)?bMake(p):p).join('')+`<p class="bd-foot">${BA.HOW}</p>`;
-/* sums table, slope, intercept and prediction written like the board */
-const gSums=(x,y,o={})=>{ const c=[['x',x],['y',y],['xy',x.map((v,i)=>v*y[i])],['x²',x.map(v=>v*v)]].concat(o.y2!==true?[]:[['y²',y.map(v=>v*v)]]);
-  return {t:'Sums table',lines:[BD.tb([''].concat(c.map(k=>k[0])),x.map((_,i)=>[''].concat(c.map(k=>String(k[1][i])))),['Σ'].concat(c.map(k=>String(k[1].reduce((a,b)=>a+b,0)))))]}; };
-const gB=(n,Sx,Sy,Sxy,Sx2,o={})=>{ const top=n*Sxy-Sx*Sy, bot=n*Sx2-Sx*Sx, b=top/bot;
-  return {t:'Slope (b)',lines:[bX('b =','nΣxy − ΣxΣy','nΣx² − (Σx)²')].concat(o.dec?[bL(`<span class="g">n = ${n}, Σx = ${Sx}, Σy = ${Sy}, Σxy = ${Sxy}</span>`),bL(`<span class="r">Σx² = ${Sx2}</span>`)]:[])
-    .concat([bX('b =',`${n}(${Sxy}) − ${Sx}(${Sy})`,`${n}(${Sx2}) − ${Sx}²`,{plain:true}),bA(`b = ${bF(BA.num(top),BA.num(bot))} = <b>${BA.num(b)}</b>`)]),
-    calc:[`(${n}×${Sxy}−${Sx}×${Sy})÷(${n}×${Sx2}−${Sx}²)`,LCD(b)]}; };
-const gA=(n,Sx,Sy,b)=>{ const a=(Sy-b*Sx)/n, bs=b<0?`(${BA.num(b)})`:BA.num(b);
-  return {t:'Intercept (a)',lines:[bX('a =','Σy − bΣx','n'),bL(`<span class="g">Σy = ${Sy}, b = ${BA.num(b)}, Σx = ${Sx}</span>, <span class="r">n = ${n}</span>`),bA(`a = ${bF(`${Sy} − ${bs}(${Sx})`,String(n))} = ${bF(BA.num(Sy-b*Sx),String(n))} = <b>${BA.num(a)}</b>`)],
-    calc:[`(${Sy}−${bs}×${Sx})÷${n}`,LCD(a)]}; };
+/* slope from r and the SDs, intercept from the means, and prediction, written like the board (textbook method) */
+const gBr=(r,sy,sx)=>{ const b=r*sy/sx, R=BA.num(r);
+  return {t:'Slope (b)',lines:[bX('b = r ×','s<sub>y</sub>','s<sub>x</sub>',{n:`s<sub>y</sub> = ${sy}`,d:`s<sub>x</sub> = ${sx}`}),bX(`b = (${R}) ×`,`(${sy})`,`(${sx})`,{plain:true}),bA(`b = <b>${BA.num(b)}</b>`)],
+    calc:[`${r<0?'('+R+')':R}×(${sy}÷${sx})`,LCD(b)]}; };
+const gAm=(yb,b,xb)=>{ const a=yb-b*xb, bs=b<0?`(${BA.num(b)})`:BA.num(b);
+  return {t:'Intercept (a)',lines:[bL(`a = ȳ − b${XBd} &nbsp;<span class="g">⟶ ȳ = ${yb}, b = ${BA.num(b)}, ${XBd} = ${xb}</span>`),bL(`a = ${yb} − ${bs}(${xb})`),bA(`a = <b>${BA.num(a)}</b>`)],
+    calc:[`${yb}−${bs}×${xb}`,LCD(a)]}; };
 const gY=(a,b,x,o={})=>{ const y=a+b*x, op=b<0?'−':'+', B=BA.num(Math.abs(b));
   return {t:o.t||'Prediction (ŷ)',lines:[bL(`ŷ = a + bx &nbsp;<span class="g">⟶ x = ${x}</span>`),bL(`ŷ = ${BA.num(a)} ${op} ${B}(${x})`),bA(`ŷ = <b>${BA.num(y)}</b>${o.u?' '+o.u:''}`)],
     calc:[`${BA.num(a)}${op}${B}×${x}`,LCD(y)]}; };
@@ -120,36 +117,52 @@ const G14=(()=>{ const {svg,card,text,arrow,pill}=CG;
     `<path d="M226,${yr(226)} L366,${yr(226)} L366,${yr(366)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`+
     text(296,yr(226)+22,'1 SD of x',{a:'middle',s:13,w:700,mono:true})+text(376,(yr(226)+yr(366))/2+5,'r × SD of y',{s:13,w:700,mono:true,c:'var(--wk)'})+
     dot(226,yr(226),'var(--wk)',8)+text(212,yr(226)-12,'(x̄, ȳ)',{a:'end',s:14,w:800,mono:true})+
-    pill(60,18,300,34,'b = r × SD of y ÷ SD of x','var(--wk)',{s:13})+text(504,238,'x',{a:'end',s:14,w:700,mono:true}),
+    pill(60,18,300,34,'b = r × sy ÷ sx','var(--wk)',{s:13})+text(504,238,'x',{a:'end',s:14,w:700,mono:true}),
     'From the point of means, one SD of x across gives r times the SD of y up: that is the slope');
-  return {slope,inter,pred,fromr};
+  /* the line ŷ = a + bx: intercept and one rise/run step */
+  const yl0=x=>170-(x-60)*0.3;
+  const line=svg(520,250,
+    ax(60,210,496,16)+`<line x1="60" x2="486" y1="${yl0(60)}" y2="${yl0(486)}" stroke="var(--wk)" stroke-width="3"/>`+
+    `<path d="M230,${yl0(230)} L350,${yl0(230)} L350,${yl0(350)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`+
+    text(290,yl0(230)+22,'run = 1',{a:'middle',s:13,w:700,mono:true})+text(360,(yl0(230)+yl0(350))/2+5,'rise = b',{s:13,w:700,mono:true,c:'var(--wk)'})+
+    dot(60,yl0(60),'var(--wk)',7)+text(46,yl0(60)+7,'a',{a:'end',s:20,w:800,it:true,c:'var(--wk)'})+text(72,yl0(60)+28,'ŷ at x = 0',{s:12,c:'var(--muted)'})+
+    text(496,232,'x',{a:'end',s:14,w:700,mono:true})+text(48,24,'ŷ',{a:'end',s:14,w:700,mono:true})+
+    pill(86,20,180,36,'ŷ = a + bx'),
+    'The line starts at a when x = 0 and rises b for every 1 step to the right');
+  return {slope,inter,pred,fromr,line};
 })();
 
 Lesson.mount({
-  week:14, clo:'CLO 5', title:'Simple Linear Regression: Finding and Using the Line', chapter:'Ch 4: Regression Analysis: Exploring Associations between Variables · Gould, Ryan & Wong (2020)',
-  intro:'Last week we read the line from a graph. This week we find ŷ = a + bx from the data, then use it to predict.',
+  week:14, clo:'CLO 5', title:'Simple Linear Regression: Finding and Using the Line', chapter:'Ch 4.3: Regression Analysis: Exploring Associations between Variables · Gould, Ryan & Wong (2020)',
+  intro:'Last week we measured the trend with r. This week we find the line: from r, the means and the SDs, then use it to predict.',
   topics:[
-  { id:'slope', demo:'Your professor builds the x, y, x², xy table on the board.', title:'The slope b',
-    def:'The <b>slope b</b> is the change in ŷ for each 1-unit increase in x. Always calculate b first.',
-    defFig:{label:'The sign of b', html:G14.slope},
+  { id:'line', demo:'Your professor draws the line through the points on the board.', title:'The regression line',
+    def:'The <b>regression line</b> predicts y from x: <b>Predicted y = a + bx</b>, written <b>ŷ = a + bx</b>. <b>b</b> is the slope; <b>a</b> is the intercept.',
+    defFig:{label:'Intercept and slope', html:G14.line},
     life:{text:'A café records the distance of five deliveries (km) and the delivery time (min). Data: illustrative.',
-      fig:{label:'Calculation table · n = 5', html:tbl(['x (km)','y (min)','x²','xy'],[[2,16,4,32],[4,19,16,76],[5,21,25,105],[7,27,49,189],[8,35,64,280]],['Σx = 26','Σy = 118','Σx² = 158','Σxy = 682'])}},
-    formula:{f:`${T('b',v('b'))} = ${fr(T('top',v('n')+'Σ'+v('xy')+' − Σ'+v('x')+'Σ'+v('y')),T('bot',v('n')+'Σ'+v('x')+'<sup>2</sup> − (Σ'+v('x')+')<sup>2</sup>'))}`,
-      parts:[['b','<b>b</b>: the slope.'],['top','Top: n × Σxy minus Σx × Σy. The same top as r.'],['bot','Bottom: n × Σx² minus (Σx)². Square the total, not each value.']],
-      sub:`${v('b')} = ${fr('5(682) − 26(118)','5(158) − 26²')}`, subNote:'n = 5, Σx = 26, Σy = 118, Σx² = 158, Σxy = 682.',
-      keys:'( 5 × 6 8 2 − 2 6 × 1 1 8 ) ÷ ( 5 × 1 5 8 − 2 6 x² ) =',
-      ans:`<div class="m">b = 342 ÷ 114 = <b>3</b></div>`, ansRaw:true, ansNote:'b and r share the same top, so they always have the same sign.'},
-    meaning:{text:'b = 3 is positive, so the line rises: for every 1 km more, the line goes up 3 minutes.',
+      fig:{label:'Deliveries · n = 5', html:BA.side([['Data',tbl(['x (km)','y (min)'],[[2,16],[4,19],[5,21],[7,27],[8,35]])],['Summary',tbl(['','Mean','SD'],[['x','x̄ = 5.2','s<sub>x</sub> = 2.387'],['y','ȳ = 23.6','s<sub>y</sub> = 7.537']],['r = 0.950','',''])]])}},
+    meaning:{text:'The regression line is the <b>least squares</b> line: it makes the sum of the squared vertical distances from the points to the line (dashed) as small as possible.',
+      fig:{label:'Vertical distances to the line', html:deliv({line:[8,3],lx:[1,9],resid:true})}} },
+
+  { id:'slope', title:'The slope b',
+    def:'The <b>slope b</b> is the change in ŷ for each 1-unit increase in x. Find it from r and the two SDs. Always calculate b first.',
+    defFig:{label:'One SD across, r SDs up', html:G14.fromr},
+    life:{text:'Same deliveries: r = 0.950, s<sub>x</sub> = 2.387, s<sub>y</sub> = 7.537.'},
+    formula:{f:`${T('b',v('b'))} = ${T('r',v('r'))} × ${fr(T('sy',v('s')+'<sub>y</sub>'),T('sx',v('s')+'<sub>x</sub>'))}`,
+      parts:[['b','<b>b</b>: the slope.'],['r','<b>r</b>: the correlation.'],['sy','<b>s<sub>y</sub></b>: SD of y, on top.'],['sx','<b>s<sub>x</sub></b>: SD of x, at the bottom.']],
+      sub:`${v('b')} = 0.950 × ${fr('7.537','2.387')}`, keys:'0 . 9 5 0 × 7 . 5 3 7 ÷ 2 . 3 8 7 =',
+      ans:`<div class="m">b = 2.9996 ≈ <b>3</b></div>`, ansRaw:true, ansNote:'SDs are always positive, so b has the same sign as r.'},
+    meaning:{text:'b = 3 is positive, so the line rises: for every 1 km more, the predicted time goes up 3 minutes.',
       fig:{label:'Slope = 3 minutes per km', html:deliv({line:[8,3],lx:[1,9],extra:(X,Y)=>`<line x1="${X(5)}" x2="${X(6)}" y1="${Y(23)}" y2="${Y(23)}" stroke="var(--ink)" stroke-dasharray="4 3"/><line x1="${X(6)}" x2="${X(6)}" y1="${Y(23)}" y2="${Y(26)}" stroke="var(--ink)" stroke-dasharray="4 3"/>${lab(X,Y,5.1,23,'1 km',0,16)}${lab(X,Y,6,24.5,'+3 min',6,4)}`})}} },
 
   { id:'intercept', title:'The intercept a',
-    def:'The <b>intercept a</b> is the value of ŷ when x = 0: where the line crosses the y-axis. Calculate it after b.',
+    def:'The <b>intercept a</b> is the value of ŷ when x = 0: where the line crosses the y-axis. Find it from the means, after b.',
     defFig:{label:'Where the line meets x = 0', html:G14.inter},
-    life:{text:'Same deliveries: n = 5, Σx = 26, Σy = 118 and b = 3.'},
-    formula:{f:`${T('a',v('a'))} = ${fr(T('top','Σ'+v('y')+' − '+v('b')+'Σ'+v('x')),T('n',v('n')))}`,
-      parts:[['a','<b>a</b>: the intercept.'],['top','Σy minus b × Σx. Use the b you just found.'],['n','<b>n</b>: the number of pairs.']],
-      sub:`${v('a')} = ${fr('118 − 3(26)','5')}`, keys:'( 1 1 8 − 3 × 2 6 ) ÷ 5 =',
-      ans:`<div class="m">a = 40 ÷ 5 = <b>8</b> → ŷ = 8 + 3x</div>`, ansRaw:true, ansNote:'Textbook form, same result: a = ȳ − b·x̄ = 23.6 − 3(5.2) = 8.'},
+    life:{text:'Same deliveries: x̄ = 5.2, ȳ = 23.6 and b = 3.'},
+    formula:{f:`${T('a',v('a'))} = ${T('yb','<span class="xb">y</span>')} − ${T('b',v('b'))} · ${T('xb',XB)}`,
+      parts:[['a','<b>a</b>: the intercept.'],['yb','<b>ȳ</b>: mean of y.'],['b','<b>b</b> = 3: the slope you just found.'],['xb','<b>x̄</b>: mean of x.']],
+      sub:`${v('a')} = 23.6 − 3(5.2)`, keys:'2 3 . 6 − 3 × 5 . 2 =',
+      ans:`<div class="m">a = <b>8</b> → ŷ = 8 + 3x</div>`, ansRaw:true, ansNote:'Multiply b × x̄ first, then subtract.'},
     meaning:{text:'The line crosses the y-axis at 8. It always passes through the point of means (x̄, ȳ) = (5.2, 23.6).',
       fig:{label:'ŷ = 8 + 3x', html:deliv({line:[8,3],lx:[0,9],extra:(X,Y)=>`<circle cx="${X(0)}" cy="${Y(8)}" r="5" fill="var(--wk)"/>${lab(X,Y,0,8,'a = 8',8,-8,'var(--wk)')}<rect x="${X(5.2)-6}" y="${Y(23.6)-6}" width="12" height="12" transform="rotate(45 ${X(5.2)} ${Y(23.6)})" fill="var(--wk)"/>${lab(X,Y,5.2,23.6,'(x̄, ȳ) = (5.2, 23.6)',-150,-12)}`})}} },
 
@@ -162,45 +175,27 @@ Lesson.mount({
       parts:[['yh','<b>ŷ</b>: the predicted y.'],['a','<b>a</b> = 8: the intercept.'],['b','<b>b</b> = 3: the slope.'],['x','<b>x</b>: the value you predict for, here 6 km.']],
       sub:`${v('ŷ')} = 8 + 3(6)`, keys:'8 + 3 × 6 =',
       ans:`<div class="m">ŷ = <b>26</b> minutes</div>`, ansRaw:true, ansNote:'Predict for x inside the data range, here 2 to 8 km.'},
-    meaning:{text:'To draw the line by hand, predict two values and join them, e.g. (3, 17) and (6, 26). Edit the pairs below: the tool rebuilds the table, the line and the prediction.',
-      fig:{label:'Fit and predict', build:el=>ST.regTool(el,'2, 16\n4, 19\n5, 21\n7, 27\n8, 35')}} },
-
-  { id:'from-r', title:'The line from r and the SDs',
-    def:'The textbook also finds the line from summary statistics: <b>b = r × s<sub>y</sub> ÷ s<sub>x</sub></b>, then <b>a = ȳ − b·x̄</b>. Use it when you have r, the means and the SDs instead of the raw data.',
-    defFig:{label:'One SD across, r SDs up', html:G14.fromr},
-    life:{text:'A campus kiosk records the daily high temperature x (°C) and the bottles of water sold y. x̄ = 30, SD of x = 4; ȳ = 130, SD of y = 20; r = 0.8. Data: illustrative.'},
-    formula:[
-      {name:'Slope b from r', f:`${T('b',v('b'))} = ${T('r',v('r'))} × ${fr(T('sy',v('s')+'<sub>y</sub>'),T('sx',v('s')+'<sub>x</sub>'))}`,
-      parts:[['b','<b>b</b>: the slope.'],['r','<b>r</b>: the correlation.'],['sy','<b>s<sub>y</sub></b>: SD of y.'],['sx','<b>s<sub>x</sub></b>: SD of x.']],
-      sub:`${v('b')} = 0.8 × ${fr('20','4')}`, keys:'0 . 8 × 2 0 ÷ 4 =',
-      ans:`<div class="m">b = <b>4</b></div>`, ansRaw:true},
-      {name:'Intercept a from the means', f:`${T('a',v('a'))} = ${T('yb','<span class="xb">y</span>')} − ${T('b',v('b'))} · ${T('xb',XB)}`,
-      parts:[['a','<b>a</b>: the intercept, found after b.'],['yb','<b>ȳ</b>: mean of y.'],['b','<b>b</b> = 4: the slope from box 1.'],['xb','<b>x̄</b>: mean of x.']],
-      sub:`${v('a')} = 130 − 4(30)`, keys:'1 3 0 − 4 × 3 0 =',
-      ans:`<div class="m">a = <b>10</b> → ŷ = 10 + 4x</div>`, ansRaw:true}],
-    meaning:{text:'SDs are always positive, so b has the same sign as r; r = 0 gives a flat line. At 35 °C: ŷ = 10 + 4(35) = 150 bottles.'} }
+    meaning:{text:'To draw the line by hand, predict two values and join them, e.g. (3, 17) and (6, 26). Edit the pairs below: the tool rebuilds the z-score table, r, the line and the prediction.',
+      fig:{label:'Fit and predict', build:el=>ST.regTool(el,'2, 16\n4, 19\n5, 21\n7, 27\n8, 35')}} }
   ],
-  inClass:{intro:'We build the table and draw the line together on the board.', items:[
-    {q:'An online shop records the number of items in an order x: 1, 3, 4, 6, 8, 9 and the packing time y (min): 8, 11, 16, 17, 21, 25. Build the table and find ŷ = a + bx. Data: illustrative.', tips:['Columns: x, y, x², xy. Add each column.','n = 6. Find b first.','a = (Σy − bΣx) ÷ n.']},
-    {q:'Draw the scatterplot of Exercise 1. Predict the packing time for 2 items and for 7 items, plot both predictions and join them to draw the line. Then predict the time for 5 items.', draw:true, tips:['Substitute x into ŷ = a + bx.','Join the two predicted points with a ruler.','Check: the line passes through (x̄, ȳ).']}]},
+  inClass:{intro:'We find the line and draw it together on the board.', items:[
+    {q:'An online shop records the number of items in an order x and the packing time y (min): x̄ = 6, s<sub>x</sub> = 2; ȳ = 20, s<sub>y</sub> = 5; r = 0.8. Find ŷ = a + bx. Data: illustrative.', tips:['b = r × s<sub>y</sub> ÷ s<sub>x</sub>. Find b first.','a = ȳ − b·x̄.','Write the line: ŷ = a + bx.']},
+    {q:'Predict the packing time for 4 items and for 8 items. Plot both predictions and join them to draw the line. Then predict the time for 5 items.', draw:true, tips:['Substitute x into ŷ = a + bx.','Join the two predicted points with a ruler.','Check: the line passes through (x̄, ȳ) = (6, 20).']}]},
   takeaways:{label:'Week 14 on one page', mindmap:{center:'ŷ = a + bx', branches:[
-    {t:'Table',items:['x, y, x², xy','Add each column']},
-    {t:'Slope b',items:['(nΣxy − ΣxΣy) ÷ (nΣx² − (Σx)²)','Same sign as r']},
-    {t:'Intercept a',items:['(Σy − bΣx) ÷ n','= ȳ − b·x̄']},
-    {t:'Predict',items:['ŷ = a + b·x','Inside the data range']},
-    {t:'From r',items:['b = r × SD of y ÷ SD of x','a = ȳ − b·x̄']}]}},
+    {t:'The line',items:['Predicted y = a + bx','Least squares']},
+    {t:'Slope b',items:['b = r × sy ÷ sx','Same sign as r']},
+    {t:'Intercept a',items:['a = ȳ − b·x̄','Through (x̄, ȳ)']},
+    {t:'Predict',items:['ŷ = a + b·x','Inside the data range']}]}},
   practice:[
     {check:[{l:'ŷ',v:21}],revise:'Substitute x into ŷ = a + bx: multiply b by x first, then add a.',see:{t:'Revise: Predicting with the line',href:'#predict'},type:'Easy',q:'ŷ = 12 + 1.5x. Predict y at x = 6.',hint:bM([gY(12,1.5,6)])},
-    {check:[{l:'a',v:4}],revise:'a = ȳ − b x̄, with x̄ = Σx ÷ n and ȳ = Σy ÷ n.',see:{t:'Revise: The intercept a',href:'#intercept'},type:'Easy',q:'n = 5, Σx = 20, Σy = 60, b = 2. Find a.',hint:bM([gA(5,20,60,2)])},
-    {check:[{l:'b',v:1.8}],revise:'b = r × (SD of y ÷ SD of x). The SD of y goes on top.',see:{t:'Revise: The line from r and the SDs',href:'#from-r'},type:'Easy',q:'r = 0.6, SD of x = 3, SD of y = 9. Find b.',hint:bM([{t:'Slope (b)',lines:[bX('b = r ×','s<sub>y</sub>','s<sub>x</sub>',{n:'SD of y = 9',d:'SD of x = 3'}),bX('b = (0.6) ×','(9)','(3)',{plain:true}),bA('b = <b>1.8</b>')],calc:['0.6×(9÷3)',LCD(0.6*(9/3))]}])},
-    {check:[{l:'b',v:1.5},{l:'a',v:9}],revise:'b = [nΣxy − ΣxΣy] ÷ [nΣx² − (Σx)²]. Then a = ȳ − b x̄.',see:{t:'Revise: The slope b',href:'#slope'},type:'Medium',q:'n = 5, Σx = 30, Σy = 90, Σxy = 600, Σx² = 220. Find ŷ = a + bx.',hint:bM([gB(5,30,90,600,220,{dec:true}),gA(5,30,90,1.5),{lines:[bA('<b>ŷ = 9 + 1.5x</b>')]}])},
-    {check:[{l:'b',v:-3},{l:'a',v:40}],revise:'Build the x, y, x², xy table first. Find b, then a = ȳ − b x̄.',see:{t:'Revise: The slope b',href:'#slope'},type:'Medium',q:'Age of a used car x (years): 2, 3, 5, 7, 8. Price y (AED thousand): 35, 28, 28, 19, 15. Find ŷ = a + bx. Data: illustrative.',hint:bM([gSums([2,3,5,7,8],[35,28,28,19,15]),gB(5,25,125,547,151),gA(5,25,125,-3),{lines:[bA('<b>ŷ = 40 − 3x</b>')]}])},
-    {check:[{l:'ŷ at x = 4',v:28,u:'AED thousand'},{l:'ŷ at x = 6',v:22,u:'AED thousand'}],revise:'Substitute each x into ŷ = a + bx. With a negative b, ŷ falls as x rises.',see:{t:'Revise: Predicting with the line',href:'#predict'},type:'Medium',q:'Use the used-car line ŷ = 40 − 3x. Predict the price of a 4-year-old and of a 6-year-old car.',hint:bM([gY(40,-3,4,{t:'4-year-old car',u:'AED thousand'}),gY(40,-3,6,{t:'6-year-old car',u:'AED thousand'})],bT([['Answer','AED <b>28,000</b> and AED <b>22,000</b>.']]))},
-    {check:[{l:'b',v:2.4},{l:'a',v:9.6},{l:'ŷ at x = 4',v:19.2}],revise:'Find b from the table, then a = ȳ − b x̄, then substitute x = 4.',see:{t:'Revise: The slope b',href:'#slope'},type:'Hard',q:'Workers on a shift x: 1, 2, 3, 4, 5, 6. Orders packed per hour y: 12, 16, 16, 18, 20, 26. Find the line and predict y for 4 workers. Data: illustrative.',hint:bM([gSums([1,2,3,4,5,6],[12,16,16,18,20,26]),gB(6,21,108,420,91),gA(6,21,108,2.4),{lines:[bA('<b>ŷ = 9.6 + 2.4x</b>')]},gY(9.6,2.4,4,{t:'Prediction at x = 4',u:'orders per hour'})])},
-    {check:[{l:'b',v:-1.2},{l:'a',v:90},{l:'ŷ at x = 30',v:54}],revise:'b = r × (SD of y ÷ SD of x) and a = ȳ − b x̄. Keep the sign of r in b.',see:{t:'Revise: The line from r and the SDs',href:'#from-r'},type:'Hard',q:'x̄ = 25, ȳ = 60, SD of x = 5, SD of y = 8, r = −0.75. Find the line and predict y at x = 30.',hint:bM([
-      {t:'Slope (b)',lines:[bX('b = r ×','s<sub>y</sub>','s<sub>x</sub>',{n:'SD of y = 8',d:'SD of x = 5'}),bX('b = (−0.75) ×','(8)','(5)',{plain:true}),bA('b = <b>−1.2</b>')],calc:['(−0.75)×(8÷5)',LCD(-0.75*(8/5))]},
-      {t:'Intercept (a)',lines:[bL(`a = ȳ − b${XBd} &nbsp;<span class="g">⟶ ȳ = 60, b = −1.2, ${XBd} = 25</span>`),bL('a = 60 − (−1.2)(25)'),bA('a = <b>90</b>')],calc:['60−(−1.2)×25',LCD(60-(-1.2)*25)]},
-      {lines:[bA('<b>ŷ = 90 − 1.2x</b>')]},gY(90,-1.2,30,{t:'Prediction at x = 30'})])}],
+    {check:[{l:'b',v:1.8}],revise:'b = r × (s<sub>y</sub> ÷ s<sub>x</sub>). The SD of y goes on top.',see:{t:'Revise: The slope b',href:'#slope'},type:'Easy',q:'r = 0.6, s<sub>x</sub> = 3, s<sub>y</sub> = 9. Find b.',hint:bM([gBr(0.6,9,3)])},
+    {check:[{l:'a',v:4}],revise:'a = ȳ − b·x̄: multiply b × x̄ first, then subtract from ȳ.',see:{t:'Revise: The intercept a',href:'#intercept'},type:'Easy',q:'x̄ = 4, ȳ = 12, b = 2. Find a.',hint:bM([gAm(12,2,4)])},
+    {check:[{l:'b',v:2},{l:'a',v:30}],revise:'b = r × s<sub>y</sub> ÷ s<sub>x</sub> first. Then a = ȳ − b·x̄.',see:{t:'Revise: The slope b',href:'#slope'},type:'Medium',q:'r = 0.5, x̄ = 10, s<sub>x</sub> = 2, ȳ = 50, s<sub>y</sub> = 8. Find ŷ = a + bx.',hint:bM([gBr(0.5,8,2),gAm(50,2,10),{lines:[bA('<b>ŷ = 30 + 2x</b>')]}])},
+    {check:[{l:'b',v:-4},{l:'a',v:45}],revise:'Keep the sign of r in b. Then a = ȳ − b·x̄: minus a negative becomes plus.',see:{t:'Revise: The slope b',href:'#slope'},type:'Medium',q:'Age of a used car x (years) and price y (AED thousand): x̄ = 5, s<sub>x</sub> = 2; ȳ = 25, s<sub>y</sub> = 10; r = −0.8. Find ŷ = a + bx. Data: illustrative.',hint:bM([gBr(-0.8,10,2),gAm(25,-4,5),{lines:[bA('<b>ŷ = 45 − 4x</b>')]}])},
+    {check:[{l:'ŷ at x = 4',v:29,u:'AED thousand'},{l:'ŷ at x = 6',v:21,u:'AED thousand'}],revise:'Substitute each x into ŷ = a + bx. With a negative b, ŷ falls as x rises.',see:{t:'Revise: Predicting with the line',href:'#predict'},type:'Medium',q:'Use the used-car line ŷ = 45 − 4x. Predict the price of a 4-year-old and of a 6-year-old car.',hint:bM([gY(45,-4,4,{t:'4-year-old car',u:'AED thousand'}),gY(45,-4,6,{t:'6-year-old car',u:'AED thousand'})],bT([['Answer','AED <b>29,000</b> and AED <b>21,000</b>.']]))},
+    {check:[{l:'b',v:4},{l:'a',v:10},{l:'ŷ at x = 32',v:138}],revise:'b = r × s<sub>y</sub> ÷ s<sub>x</sub>, then a = ȳ − b·x̄, then substitute x = 32.',see:{t:'Revise: The slope b',href:'#slope'},type:'Hard',q:'A campus kiosk records the daily high temperature x (°C) and the bottles of water sold y: x̄ = 30, s<sub>x</sub> = 4; ȳ = 130, s<sub>y</sub> = 20; r = 0.8. Find the line and predict y at 32 °C. Data: illustrative.',hint:bM([gBr(0.8,20,4),gAm(130,4,30),{lines:[bA('<b>ŷ = 10 + 4x</b>')]},gY(10,4,32,{t:'Prediction at x = 32',u:'bottles'})])},
+    {check:[{l:'b',v:-1.2},{l:'a',v:90},{l:'ŷ at x = 30',v:54}],revise:'b = r × (s<sub>y</sub> ÷ s<sub>x</sub>) and a = ȳ − b·x̄. Keep the sign of r in b.',see:{t:'Revise: The slope b',href:'#slope'},type:'Hard',q:'x̄ = 25, ȳ = 60, s<sub>x</sub> = 5, s<sub>y</sub> = 8, r = −0.75. Find the line and predict y at x = 30.',hint:bM([gBr(-0.75,8,5),gAm(60,-1.2,25),{lines:[bA('<b>ŷ = 90 − 1.2x</b>')]},gY(90,-1.2,30,{t:'Prediction at x = 30'})])},
+    {check:[{l:'b',v:0},{l:'a',v:60},{l:'ŷ at x = 40',v:60}],revise:'r = 0 makes b = 0: the line is flat at ȳ, so every prediction is the mean of y.',see:{t:'Revise: The slope b',href:'#slope'},type:'Hard',q:'x̄ = 20, s<sub>x</sub> = 4, ȳ = 60, s<sub>y</sub> = 9, r = 0. Find the line and predict y at x = 40. What do you notice?',hint:bM([gBr(0,9,4),gAm(60,0,20),{lines:[bA('<b>ŷ = 60</b>')]}],bT([['Meaning','A flat line: with no linear trend, the best prediction for every x is <b>ȳ = 60</b>.']]))}],
   next:'Next: Week 15, interpreting the regression line. <a href="week-15.html">Open Week 15 →</a>'
 });
 </script>
