@@ -24,9 +24,9 @@ window.COURSE={
       covers:['Section 1 · Descriptive statistics: graphs, centre, spread','Section 2 · Probability: rules, tree diagrams, discrete distributions','Weeks 1–7'],
       format:'In class, on paper · 90 minutes · closed book · standard calculator · no phones',clos:'1, 2',revise:[['Midterm revision','midterm-practice.html']]},
     {id:'labq',name:'Lab Quiz',short:'Lab quiz',type:'Lab',kind:'Quiz · computer lab, Excel',week:10,done:true,weight:'10%',when:'Wed 4 Nov (Section 102) · Thu 5 Nov (Section 101)',format:'In the computer lab, in Excel',covers:['Excel skills from Labs 1–4: COUNTIF, SUM, mean, median, mode, range, variance, SD, charts'],clos:'1, 3, 5'},
-    {id:'quiz2',name:'Quiz 2',type:'Lecture',kind:'Quiz · in class, on paper',week:13,weight:'10%',date:'2026-11-23T09:00:00+04:00',when:'Monday 23 Nov · class time',timeText:'Class time',covers:['Confidence intervals for the mean','Chi-square test of independence'],clos:'3, 4',format:'In class, on paper · standard calculator',revise:[['Quiz 2 practice','quiz2-practice.html'],['Quiz 2 brief lecture','quiz2-lecture.html']]},
-    {id:'proj',name:'Lab Project',short:'Lab project',type:'Lab',kind:'Project · Excel, upload on Moodle',week:14,weight:'20%',when:'Due end of Week 14',covers:['Excel analysis of a data set across the lab topics','Upload your workbook on Moodle'],clos:'1–5',
-      submit:{link:'',due:'',dueText:'End of Week 14'},revise:[['Lab guides','lab.html']]},
+    {id:'quiz2',name:'Quiz 2',type:'Lecture',kind:'Quiz · in class, on paper',week:13,done:true,weight:'10%',date:'2026-11-23T09:00:00+04:00',when:'Monday 23 Nov · class time',timeText:'Class time',covers:['Confidence intervals for the mean','Chi-square test of independence'],clos:'3, 4',format:'In class, on paper · standard calculator',revise:[['Quiz 2 practice','quiz2-practice.html'],['Quiz 2 brief lecture','quiz2-lecture.html']]},
+    {id:'proj',name:'Lab Project',short:'Lab project',type:'Lab',kind:'Project · computer lab, Excel',week:15,weight:'20%',when:'Wed 9 Dec (Section 102) · Thu 10 Dec (Section 101)',format:'In the computer lab, in your lab session',covers:['Excel analysis of a data set across the lab topics','Upload your workbook on Moodle'],clos:'1–5',
+      submit:{link:'',due:'',dueText:'Wed 9 Dec (102) · Thu 10 Dec (101)'},revise:[['Lab guides','lab.html']]},
     {id:'final',name:'Final Examination',short:'Final',type:'Lecture',kind:'Exam · in class, on paper',week:16,weight:'30%',date:'2026-12-14T09:30:00+04:00',timeText:'9:30 AM',place:'HUB Yard · Zone D',when:'Monday 14 December 2026 · 9:30 AM',covers:['Part 1 · CLO 2 · 8 marks: binomial (4) · normal distribution with the z table (4)','Part 2 · CLO 3 · 5 marks: one confidence-interval question (3) · one or two short sampling interpretation questions (2)','Part 3 · CLO 4 · 7 marks: chi-square test of independence','Part 4 · CLO 5 · 10 marks: one regression question','Total: 30 marks'],format:'In class, on paper · closed book · standard calculator',clos:'2–5',revise:[['Final revision','final-revision.html'],['All parts in one PDF','downloads/MTH105-Final-Revision-All.pdf'],['Revision exercises (PDF)','downloads/MTH105-Final-Exercises.pdf']]}
   ],
 
@@ -45,8 +45,8 @@ window.COURSE={
     {w:'11', lec:['Confidence intervals','week-11.html'], lab:['Confidence intervals','lab.html#lab-10']},
     {w:'12', lec:['Contingency tables · chi-square','week-12.html'], lab:['Chi-square test in Excel','lab.html#lab-12']},
     {w:'13', lec:['Correlation and regression line','week-13.html'], lab:['Correlation analysis','lab.html#lab-13'], ev:['quiz2']},
-    {w:'14', lec:['Simple linear regression','week-14.html'], lab:['Simple linear regression','lab.html#lab-14'], ev:['proj']},
-    {w:'15', lec:['Interpreting regression','week-15.html'], lab:['Simple linear regression','lab.html#lab-14']},
+    {w:'14', lec:['Simple linear regression','week-14.html'], lab:['Simple linear regression','lab.html#lab-14']},
+    {w:'15', lec:['Interpreting regression','week-15.html'], lab:['Lab Project','lab.html#lab-14'], ev:['proj']},
     {w:'16', lec:'Final examination period', ev:['final']}
   ],
 
