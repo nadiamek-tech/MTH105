@@ -27,7 +27,7 @@
 <script src="assets/casio.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/board-answers.js"></script>
-<script src="assets/kb.js?v=202612070920"></script>
+<script src="assets/kb.js?v=202612070930"></script>
 <script src="assets/search-index.js"></script>
 <script src="assets/assistant.js"></script>
 <script src="assets/site.js"></script>
@@ -264,7 +264,7 @@ body.q2l{background:var(--bg);--c1:#1F63B5;--c2:#B5651D;--c3:#7c3aed;--cg:#15803
   cover.innerHTML=`<div class="ql-top"><span>MTH 105 · Introduction to Statistics</span><span>Fall 2026 · Nadia</span></div>
     <h1>Final exam · Revision</h1><p>Four parts, like the final: brief revision · formulas · solved exercises</p>
     <ol class="ql-toc">${CH.map(w=>`<li><a href="#${w.id}"><small>${w.wk}</small>${w.t}</a></li>`).join('')}</ol>
-    <div class="ql-dl">${CH.map((w,i)=>`<a class="btn ghost" href="${w.pdf}" download>Part ${i+1} PDF</a>`).join('')}<a class="btn" href="downloads/MTH105-Final-Exercises.pdf" download>All exercises (to solve) PDF</a></div><div class="ql-tools"><button type="button" class="btn ghost" id="pr">Print this page</button></div>`;
+    <div class="ql-dl">${CH.map((w,i)=>`<a class="btn ghost" href="${w.pdf}" download>Part ${i+1} PDF</a>`).join('')}<a class="btn" href="downloads/MTH105-Final-Revision-All.pdf" download>All parts in one PDF</a><a class="btn" href="downloads/MTH105-Final-Exercises.pdf" download>All exercises (to solve) PDF</a></div><div class="ql-tools"><button type="button" class="btn ghost" id="pr">Print this page</button></div>`;
   main.appendChild(cover);
   cover.querySelector('#pr').addEventListener('click',()=>window.print());
   const only=new URLSearchParams(location.search).get('part');

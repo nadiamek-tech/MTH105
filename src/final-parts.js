@@ -4,6 +4,8 @@ const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p
 const TB=(head,rows)=>`<table class="ct"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const EQ=h=>`<div class="eq">${h}</div>`;
+const CT=h=>h.replace(/[()]/g,c=>`<span class="kb">${c}</span>`).replace(/[+Σ]/g,c=>`<span class="ks">${c}</span>`);
+const FM=h=>`<div class="eq fm">${CT(h)}</div>`;
 const CAL=e=>`<div class="cal">Calculator: ${e}</div>`;
 const SAY=h=>`<p class="say">${h}</p>`;
 const ZR=(r,c)=>{const neg=r<0||Object.is(r,-0);return TB(['z',...[...Array(10)].map((_,k)=>'.0'+k)],[[`${neg?'−':''}${Math.abs(r).toFixed(1)}`,...[...Array(10)].map((_,k)=>{const v=Phi(Math.round((neg?r-k/100:r+k/100)*100)/100).toFixed(4);return k===c?`<b class="hit">${v}</b>`:v;})]]);};
@@ -16,8 +18,8 @@ const P={};
 P.part1={t:'Part 1 · Binomial and normal distributions',m:'CLO 2 · 8 marks',
 rev:REV([
  ['Binomial: when?','<p>All 4 must be true: a fixed number of trials <b>n</b> · only 2 outcomes (success / failure) · the same probability <b>p</b> every trial · independent trials.</p>'],
- ['Binomial: formulas',EQ(`P(X = x) = nCx · p<sup>x</sup> · q<sup>n − x</sup> &nbsp;&nbsp; q = 1 − p`)+EQ(`Mean μ = n · p &nbsp;&nbsp; SD σ = √(n · p · q)`)+TB(['Question says','Do'],[['Exactly x','use the formula once'],['At least 1','1 − P(X = 0)'],['At most 1','P(X = 0) + P(X = 1)']])+'<p class="sm">nCx on the calculator: n, SHIFT, ÷ (nCr), x, =</p>'],
- ['Normal: formula',EQ(`z = ${FR('x − μ','σ')}`)+TB(['Question says','Do'],[['Less than','table value'],['More than','1 − table value'],['Between','big − small']])],
+ ['Binomial: formulas',FM(`P(X = x) = nCx · p<sup>x</sup> · q<sup>n − x</sup> &nbsp;&nbsp; q = 1 − p`)+FM(`Mean μ = n · p &nbsp;&nbsp; SD σ = √(n · p · q)`)+TB(['Question says','Do'],[['Exactly x','use the formula once'],['At least 1','1 − P(X = 0)'],['At most 1','P(X = 0) + P(X = 1)']])+'<p class="sm">nCx on the calculator: n, SHIFT, ÷ (nCr), x, =</p>'],
+ ['Normal: formula',FM(`z = ${FR('x − μ','σ')}`)+TB(['Question says','Do'],[['Less than','table value'],['More than','1 − table value'],['Between','big − small']])],
  ['Reading the z-table','<p>Round z to 2 decimals. Row = first decimal, column = second decimal. The value = area to the LEFT of z.</p>']]),
 ex:[Q('Exercise 1 · Help desk calls','4 marks','<p>30% of the calls to a help desk are complaints. 5 calls arrive.</p>',['Explain why this is a binomial situation.','Find P(exactly 2 complaints).','Find P(at most 1 complaint).','Find the mean and the SD of the number of complaints.']),
  Q('Exercise 2 · Phone battery','4 marks','<p>The battery life of a phone is normal with μ = 20 hours and σ = 2.5 hours.</p>',['Find P(the battery lasts less than 23 hours).','Find P(it lasts more than 17.5 hours).','Find P(it lasts between 18 and 23 hours).'])],
@@ -36,7 +38,7 @@ ans:[A('Exercise 1',[
 /* ---------- Part 2 ---------- */
 P.part2={t:'Part 2 · Confidence interval and sampling',m:'CLO 3 · 5 marks',
 rev:REV([
- ['Confidence interval: formulas',EQ(`SE = ${FR('σ','√n')} &nbsp;&nbsp; E = z* × SE`)+EQ('x̄ − E &lt; μ &lt; x̄ + E')+TB(['Confidence','90%','95%','99%'],[['z*','1.645','1.96','2.576']])+'<p class="sm">Interpret: “We are 95% confident that the mean … of all … is between … and …”. Always about the mean μ, with units.</p>'],
+ ['Confidence interval: formulas',FM(`SE = ${FR('σ','√n')} &nbsp;&nbsp; E = z* × SE`)+FM('x̄ − E &lt; μ &lt; x̄ + E')+TB(['Confidence','90%','95%','99%'],[['z*','1.645','1.96','2.576']])+'<p class="sm">Interpret: “We are 95% confident that the mean … of all … is between … and …”. Always about the mean μ, with units.</p>'],
  ['Sampling: the ideas',TB(['Word','Meaning'],[['Parameter','describes the population (μ, σ); fixed'],['Statistic','from a sample (x̄, s); changes from sample to sample'],['μ<sub>x̄</sub> = μ','the sample means centre on the population mean'],['SE = σ ÷ √n','the spread of x̄; a larger n gives a smaller SE'],['CLT','n ≥ 30 → x̄ is approximately normal']])]]),
 ex:[Q('Exercise 1 · Bus trips','3 marks','<p>49 bus trips take on average x̄ = 42 minutes. σ = 7 minutes.</p>',['Find the standard error and the margin of error for a 90% confidence interval.','Find the 90% confidence interval for the mean trip time.','Interpret it.']),
  Q('Exercise 2 · Commute times','2 marks','<p>Students’ daily commute times have μ = 35 minutes and σ = 12 minutes. Samples of n = 36 students are taken.</p>',['What is the mean of the sample means?','Find the standard error.','Is x̄ approximately normal? Why?','What happens to the SE if n = 144?','One sample gives x̄ = 33. Is 33 a parameter or a statistic?'])],
@@ -57,7 +59,7 @@ ans:[A('Exercise 1',[
 P.part3={t:'Part 3 · Chi-square test of independence',m:'CLO 4 · 7 marks',
 rev:REV([
  ['The 5 steps','<ol class="five"><li>State H₀ (independent) and H₁ (dependent).</li><li>α, then df, then χ² critical (sometimes given in the question).</li><li>Expected counts; show observed and expected in one table.</li><li>χ² calculated, one bracket per cell.</li><li>Decision and conclusion in context.</li></ol>'],
- ['Formulas',EQ('df = (rows − 1)(columns − 1)')+EQ(`E = ${FR('row total × column total','grand total')}`)+EQ(`χ² = Σ ${FR('(O − E)²','E')}`)+TB(['df','1','2','3','4'],[['χ² critical (α = 0.05)','3.841','5.991','7.815','9.488']])],
+ ['Formulas',FM('df = (rows − 1)(columns − 1)')+FM(`E = ${FR('row total × column total','grand total')}`)+FM(`χ² = Σ ${FR('(O − E)²','E')}`)+TB(['df','1','2','3','4'],[['χ² critical (α = 0.05)','3.841','5.991','7.815','9.488']])],
  ['Decision rule',TB(['If','Then'],[['χ² calculated &lt; critical','fail to reject H₀: we fail to prove the dependency'],['χ² calculated &gt; critical','reject H₀: the dependency is proven']])]]),
 ex:[Q('Exercise 1 · Programme and study place','7 marks','<p>Is the programme related to the preferred study place? α = 0.05.</p>'+TB(['','Library','Home','Café'],[['Business','30','40','30'],['Engineering','50','30','20']]),['State H₀ and H₁.','Find df and the χ² critical value.','Find the expected counts and show O and E in one table.','Calculate χ².','Decide and conclude in context.']),
  Q('Exercise 2 · Brand and satisfaction','7 marks','<p>Is the phone brand related to customer satisfaction? α = 0.05.</p>'+TB(['','Satisfied','Not satisfied'],[['Brand A','44','16'],['Brand B','26','14']]),['State H₀ and H₁.','Find df and the χ² critical value.','Find the expected counts and show O and E in one table.','Calculate χ².','Decide and conclude in context.'])],
@@ -79,7 +81,7 @@ ans:[A('Exercise 1',[
 P.part4={t:'Part 4 · Correlation and regression',m:'CLO 5 · 10 marks',
 rev:REV([
  ['Describe a scatterplot','<p><b>Trend</b> (positive, negative, none) · <b>strength</b> (little scatter = strong) · <b>shape</b> (linear or curved). In context, with “tend to”.</p>'],
- ['Formulas, in order',EQ(`z = ${FR('x − x̄','s')} &nbsp;&nbsp; r = ${FR('Σ z<sub>x</sub> · z<sub>y</sub>','n − 1')}`)+EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')} &nbsp;&nbsp; a = ȳ − b · x̄ &nbsp;&nbsp; ŷ = a + bx &nbsp;&nbsp; e = y − ŷ`)],
+ ['Formulas, in order',FM(`z = ${FR('x − x̄','s')} &nbsp;&nbsp; r = ${FR('Σ z<sub>x</sub> · z<sub>y</sub>','n − 1')}`)+FM(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')} &nbsp;&nbsp; a = ȳ − b · x̄ &nbsp;&nbsp; ŷ = a + bx &nbsp;&nbsp; e = y − ŷ`)],
  ['Interpret',TB(['','Meaning'],[['r','0.7 to 1 strong · 0.4 to 0.7 moderate · below 0.4 weak; the sign gives the direction'],['b','change in ŷ for each 1-unit increase in x'],['a','ŷ when x = 0 (only if x = 0 makes sense)'],['r²','% of the variation in y explained by the line'],['e','positive: the point is above the line']])],
  ['Cautions','<p>Predict only inside the x-range (no extrapolation) · correlation is not causation · r measures linear trends only · outliers pull the line.</p>']]),
 ex:[Q('Exercise 1 · Advertising and sales','10 marks','<p>A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).</p>'+TB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])+'<p>x̄ = 6, s<sub>x</sub> = 2 · ȳ = 40, s<sub>y</sub> = 5</p>',['Draw the scatterplot and describe it.','Build the z-score table and find r.','Find b, a and the regression line.','Interpret the slope and the intercept.','Predict sales for an advertising spend of AED 5,000.','Find the residual for x = 8.','Find r² and interpret it.','Should the line be used for x = 20? Explain.'])],
@@ -110,11 +112,15 @@ body.fx{background:var(--bg)}
 .ct .hit{text-decoration:underline;text-decoration-thickness:2px}
 .eq{font-family:var(--f-mono);font-size:.98rem;display:flex;align-items:center;flex-wrap:wrap;gap:.3em;margin:4px 0}
 .fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}.fr>span:last-child{padding:0 .3em}
+.fm{background:#FFF7D6;border:1.5px solid #E0B400;border-radius:8px;padding:5px 12px;width:fit-content;max-width:100%;color:#1F3A93;font-weight:600}
+.fm .fr>span:first-child{color:#15803d;border-color:#111}.fm .fr>span:last-child{color:#c62828}.fm .kb{color:#7c3aed;font-weight:800}.fm .ks{color:#ea580c;font-weight:800}
+.part-h{break-before:page}.part-h.first{break-before:auto}
 .cal{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin:2px 0}
 .say{margin:4px 0;font-style:italic}
 .sm{font-size:.85rem;color:var(--muted)}
 .a{margin:0 0 14px}.st{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;border-bottom:1px dashed #ccc;padding:6px 0}.sl{font-weight:800}
 .ans-h{break-before:page}
+.ans-p{font-size:1.05rem;margin:14px 0 4px;border-bottom:1px solid #999}
 @media print{
   :root,:root[data-theme]{--bg:#fff!important;--surface:#fff!important;--ink:#111!important;--muted:#444!important;--line:#bbb!important;color-scheme:light}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -128,17 +134,26 @@ body.fx{background:var(--bg)}
   document.body.classList.add('lesson','fx');
   const id=new URLSearchParams(location.search).get('part')||'part1', p=P[id]||P.part1, n=Object.keys(P).indexOf(id)+1||1;
   const bar=document.createElement('header'); bar.className='lbar';
-  bar.innerHTML=`<div class="lbar-in"><a class="brand" href="final-revision.html"><b>MTH 105</b><span>← Final revision · Part ${n}</span></a><div class="lctl"><button type="button" class="pill" id="pr-top">Print / PDF</button><button type="button" class="pill" id="theme" title="Light or dark">◐</button></div></div>`;
+  bar.innerHTML=`<div class="lbar-in"><a class="brand" href="final-revision.html"><b>MTH 105</b><span>← Final revision · ${id==='all'?'All parts':'Part '+n}</span></a><div class="lctl"><button type="button" class="pill" id="pr-top">Print / PDF</button><button type="button" class="pill" id="theme" title="Light or dark">◐</button></div></div>`;
   document.body.appendChild(bar);
   bar.querySelector('#theme').addEventListener('click',()=>GED102Theme.toggle());
   bar.querySelector('#pr-top').addEventListener('click',()=>window.print());
   const main=document.createElement('main'); main.className='fx-main';
-  main.innerHTML=`<section class="fx-page"><div class="fx-top"><span>MTH 105 · Introduction to Statistics</span><span>Fall 2026 · Nadia</span></div>
-   <h1>Final exam revision · ${p.t}</h1><p class="fx-sub">${p.m} · revision and formulas · exercises · model answers at the end</p>
-   <div class="fx-pick">${Object.keys(P).map((k,i)=>`<a class="btn ${k===id?'':'ghost'}" href="?part=${k}">Part ${i+1}</a>`).join('')}</div>
+  const all=id==='all';
+  const top=t=>`<div class="fx-top"><span>MTH 105 · Introduction to Statistics</span><span>Fall 2026 · Nadia</span></div><h1>${t}</h1>`;
+  const pick=`<div class="fx-pick">${Object.keys(P).map((k,i)=>`<a class="btn ${k===id?'':'ghost'}" href="?part=${k}">Part ${i+1}</a>`).join('')}<a class="btn ${all?'':'ghost'}" href="?part=all">All parts</a></div>`;
+  if(all){
+    main.innerHTML=`<section class="fx-page">${top('Final exam revision · All parts')}<p class="fx-sub">4 parts · 30 marks · revision and formulas · exercises · model answers at the end</p>${pick}
+     ${TB(['Part','CLO','Marks','Topic'],Object.values(P).map((q,i)=>[String(i+1),q.m.split(' · ')[0],q.m.split(' · ')[1],q.t.split(' · ')[1]]))}
+     ${Object.values(P).map((q,i)=>`<div class="ph part-h ${i===0?'first':''}"><h2>${q.t}</h2><span>${q.m}</span></div>${q.rev}<div class="ph"><h2>Exercises · Part ${i+1}</h2><span>solve on paper first</span></div>${q.ex.join('')}`).join('')}
+     <div class="ph ans-h"><h2>Model answers</h2><span>check your working</span></div>
+     ${Object.values(P).map((q,i)=>`<h3 class="ans-p">${q.t}</h3>${q.ans.join('')}`).join('')}</section>`;
+  } else {
+    main.innerHTML=`<section class="fx-page">${top('Final exam revision · '+p.t)}<p class="fx-sub">${p.m} · revision and formulas · exercises · model answers at the end</p>${pick}
    <div class="ph"><h2>Revision and formulas</h2><span>${p.m}</span></div>${p.rev}
    <div class="ph"><h2>Exercises</h2><span>solve on paper first</span></div>${p.ex.join('')}
    <div class="ph ans-h"><h2>Model answers</h2><span>check your working</span></div>${p.ans.join('')}</section>`;
+  }
   document.body.appendChild(main);
   document.body.appendChild(Object.assign(document.createElement('p'),{className:'support-note',textContent:'This website is interactive course support. It does not replace classes, attendance or class activities.'}));
 })();
