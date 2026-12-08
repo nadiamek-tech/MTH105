@@ -9,6 +9,12 @@ const FM=h=>`<div class="eq fm">${CT(h)}</div>`;
 const CAL=e=>`<div class="cal">Calculator: ${e}</div>`;
 const SAY=h=>`<p class="say">${h}</p>`;
 const ZR=(r,c)=>{const neg=r<0||Object.is(r,-0);return TB(['z',...[...Array(10)].map((_,k)=>'.0'+k)],[[`${neg?'−':''}${Math.abs(r).toFixed(1)}`,...[...Array(10)].map((_,k)=>{const v=Phi(Math.round((neg?r-k/100:r+k/100)*100)/100).toFixed(4);return k===c?`<b class="hit">${v}</b>`:v;})]]);};
+const SCAT=(xs,ys,xr,yr,xs_,ys_,xl,yl)=>{const W=320,H=200,L=44,B=32,X=x=>L+(x-xr[0])/(xr[1]-xr[0])*(W-L-10),Y=y=>H-B-(y-yr[0])/(yr[1]-yr[0])*(H-B-10);
+  let g=`<line x1="${L}" y1="${H-B}" x2="${W-6}" y2="${H-B}" stroke="#111"/><line x1="${L}" y1="${H-B}" x2="${L}" y2="6" stroke="#111"/>`;
+  xs_.forEach(x=>g+=`<text x="${X(x)}" y="${H-B+14}" font-size="10" text-anchor="middle">${x}</text>`);ys_.forEach(y=>g+=`<text x="${L-5}" y="${Y(y)+3}" font-size="10" text-anchor="end">${y}</text>`);
+  g+=xs.map((x,i)=>`<circle cx="${X(x)}" cy="${Y(ys[i])}" r="4.5" fill="#1F63B5"/>`).join('');
+  g+=`<text x="${(W+L)/2}" y="${H-2}" font-size="11" text-anchor="middle">${xl}</text><text x="12" y="${(H-B)/2}" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${(H-B)/2})">${yl}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scatterplot">${g}</svg>`;};
 const Q=(t,m,body,parts)=>`<div class="q"><div class="qh"><b>${t}</b><span>${m}</span></div>${body}<ol type="a">${parts.map(p=>`<li>${p}</li>`).join('')}</ol></div>`;
 const A=(t,steps)=>`<div class="a"><div class="qh"><b>${t}</b><span>model answer</span></div>${steps.map(([l,h])=>`<div class="st"><div class="sl">${l}</div><div>${h}</div></div>`).join('')}</div>`;
 const REV=items=>`<div class="rev">${items.map(([t,h])=>`<div class="rb"><div class="rt">${t}</div>${h}</div>`).join('')}</div>`;
@@ -80,21 +86,20 @@ ans:[A('Exercise 1',[
 /* ---------- Part 4 ---------- */
 P.part4={t:'Part 4 · Correlation and regression',m:'CLO 5 · 10 marks',
 rev:REV([
- ['In the final','<p>You get a data table, and r, s<sub>x</sub> and s<sub>y</sub> are <b>given</b>. You draw the scatterplot, find the means, then the line, and use it.</p>'],
- ['Describe a scatterplot','<p><b>Trend</b> (positive, negative, none) · <b>strength</b> (little scatter = strong) · <b>shape</b> (linear or curved). In context, with “tend to”.</p>'],
- ['Formulas, in order',FM(`${'x̄'} = ${FR('Σx','n')} &nbsp;&nbsp; ȳ = ${FR('Σy','n')}`)+FM(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)+FM('a = ȳ − b · x̄')+FM('ŷ = a + bx &nbsp;&nbsp; e = y − ŷ')],
- ['Read r and r²',TB(['','Meaning'],[['r','sign = direction · 0.7 to 1 strong, 0.4 to 0.7 moderate, below 0.4 weak'],['r²','% of the variation in y explained by the line'],['e','positive: the point is above the line']])],
+ ['In the final: data table, r, s<sub>x</sub> and s<sub>y</sub> given',TB(['Step','Marks'],[['Draw the scatterplot','2'],['x̄ and ȳ','1'],['Slope b','1.5'],['Intercept a','1.5'],['Regression line ŷ = a + bx','1'],['Predict','1.5'],['r² and interpret','1.5'],['Total','10']])],
+ ['Draw a scatterplot','<p>x on the horizontal axis, y on the vertical axis · title both axes with names and units · even scales · one point per pair.</p>'],
+ ['Formulas, in order',FM(`${'x̄'} = ${FR('Σx','n')} &nbsp;&nbsp; ȳ = ${FR('Σy','n')}`)+FM(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)+FM('a = ȳ − b · x̄')+FM('ŷ = a + bx')+FM('r² = r × r')],
+ ['Interpret r²','<p>“r² × 100 % of the variation in <i>y</i> is explained by the regression line (by <i>x</i>).”</p>'],
  ['Cautions','<p>Predict only inside the x-range (no extrapolation) · correlation is not causation · r measures linear trends only.</p>']]),
-ex:[Q('Exercise 1 · Advertising and sales','10 marks','<p>A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).</p>'+TB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])+'<p>Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5</p>',['Draw the scatterplot. Describe the trend, strength and shape in context.','Find x̄ and ȳ.','Describe the correlation r = 0.85.','Find the slope b and the intercept a. Write the regression line.','Predict sales for an advertising spend of AED 5,000.','Find the residual for x = 8.','Find r² and interpret it.','Should the line be used for x = 20? Explain.'])],
+ex:[Q('Exercise 1 · Advertising and sales','10 marks','<p>A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).</p>'+TB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])+'<p>Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5</p>',['Draw the scatterplot. <b>(2 marks)</b>', 'Find x̄ and ȳ. <b>(1 mark)</b>', 'Find the slope b. <b>(1.5 marks)</b>', 'Find the intercept a. <b>(1.5 marks)</b>', 'Write the regression line. <b>(1 mark)</b>','Predict the weekly sales for an advertising spend of AED 5,000. <b>(1.5 marks)</b>','Find r² and interpret it. <b>(1.5 marks)</b>'])],
 ans:[A('Exercise 1',[
- ['a)',SAY('Shops that spend more on advertising <b>tend to</b> sell more: positive, strong, linear.')],
+ ['a)',SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[2,3,4,5,6,7,8,9],[30,35,40,45,50],'Advertising (AED thousand)','Sales (AED thousand)')+'<p class="sm">Title both axes with names and units; one point per pair.</p>'],
  ['b)',EQ(`x̄ = ${FR('(3 + 5 + 7 + 7 + 8)','5')} = ${FR('30','5')} = <b>6</b>`)+EQ(`ȳ = ${FR('(35 + 37 + 39 + 41 + 48)','5')} = ${FR('200','5')} = <b>40</b>`)],
- ['c)',SAY('r = 0.85: <b>strong positive</b> linear correlation.')],
- ['d)',EQ(`b = 0.85 × ${FR('5','2')} = <b>2.125</b>`)+EQ('a = 40 − 2.125 × 6 = <b>27.25</b>')+EQ('<b>ŷ = 27.25 + 2.125x</b>')+CAL('40 − 2.125 × 6 = 27.25')],
- ['e)',EQ('ŷ = 27.25 + 2.125(5) = <b>37.875</b> → AED 37,875')],
- ['f)',EQ('ŷ = 27.25 + 2.125(8) = 44.25 · e = 48 − 44.25 = <b>3.75</b>')+'<p class="sm">Positive: the shop sold more than predicted.</p>'],
- ['g)',EQ('r² = 0.85² = <b>0.7225</b>')+SAY('72.25% of the variation in weekly sales is explained by advertising spend.')],
- ['h)',SAY('No: 20 is far outside the data range (3 to 8). This is extrapolation.')]])]};
+ ['c)',EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')} = 0.85 × ${FR('5','2')} = <b>2.125</b>`)+CAL('0.85 × 5 ÷ 2 = 2.125')],
+ ['d)',EQ('a = ȳ − b · x̄ = 40 − 2.125 × 6 = <b>27.25</b>')+CAL('40 − 2.125 × 6 = 27.25')],
+ ['e)',EQ('<b>ŷ = 27.25 + 2.125x</b>')],
+ ['f)',EQ('ŷ = 27.25 + 2.125(5) = <b>37.875</b> → AED 37,875')+CAL('27.25 + 2.125 × 5 = 37.875')],
+ ['g)',EQ('r² = 0.85² = <b>0.7225</b>')+SAY('72.25% of the variation in weekly sales is explained by advertising spend.')]])]};
 
 (function(){
   const css=`

@@ -27,7 +27,7 @@
 <script src="assets/casio.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/board-answers.js"></script>
-<script src="assets/kb.js?v=202612081440"></script>
+<script src="assets/kb.js?v=202612081455"></script>
 <script src="assets/search-index.js"></script>
 <script src="assets/assistant.js"></script>
 <script src="assets/site.js"></script>
@@ -146,20 +146,20 @@ ${MIS('df = n − 1 = 99','df = (rows − 1)(columns − 1) = 1')}`});
 
 /* ---------- Part 4 · Regression (CLO 5 · 10 marks) ---------- */
 CH.push({id:'part4',wk:'Part 4 · CLO 5 · 10 marks',t:'Correlation and regression',href:'week-14.html',pdf:'downloads/MTH105-Final-Part4-Regression.pdf',html:`
-${BOX('what','Describe a scatterplot',`<p><b>Trend</b> (positive, negative, none) · <b>strength</b> (little scatter = strong) · <b>shape</b> (linear or curved). In context, with “tend to”.</p>`)}
+${BOX('what','In the final · 10 marks',`<div class="read five"><div><b>2</b>Scatterplot</div><div><b>1</b>x̄ and ȳ</div><div><b>1.5 + 1.5</b>b, then a</div><div><b>1</b>ŷ = a + bx</div><div><b>1.5 + 1.5</b>Predict · r²</div></div>`)}
 ${BOX('fm','Formulas, in order · r, s<sub>x</sub>, s<sub>y</sub> are given',`<div class="fgrid">${EQ(`x̄ = ${FR('Σx','n')}`)}${EQ(`ȳ = ${FR('Σy','n')}`)}${EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)}${EQ(`a = ȳ − b · x̄`)}${EQ(`ŷ = a + bx`)}${EQ(`e = y − ŷ`)}</div>`)}
 ${BOX('kw','Interpret',WORDS([['r','strength: 0.7–1 strong, 0.4–0.7 moderate, below 0.4 weak'],['r²','% of the variation in y explained by the line'],['e','positive: point above the line']]))}
 ${BOX('chk','Cautions',`<div class="four"><div>Predict only <b>inside</b> the x-range</div><div>Correlation is <b>not causation</b></div><div>r: <b>linear</b> trends only</div><div>Outliers pull the line</div></div>`)}
 <h3 class="exh">Solved exercise · One full question</h3>
 <div class="ex">A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).${CTB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])}Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5
-<ol type="a"><li>Draw the scatterplot and describe it.</li><li>Find x̄ and ȳ.</li><li>Describe the correlation.</li><li>Find b, a and the regression line.</li><li>Predict sales for an advertising spend of AED 5,000; find the residual for x = 8.</li><li>Find r² and interpret it.</li><li>Should the line be used for x = 20?</li></ol></div>
-${STEP(1,'(a) Scatterplot','',`<p class="say">Shops that spend more on advertising <b>tend to</b> sell more: positive, strong, linear.</p>`,SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],null,'Advertising (AED k)','Sales (AED k)'))}
-${STEP(2,'(b) Means','Add, then divide by n = 5.',EQ(`x̄ = ${FR(CT('(3 + 5 + 7 + 7 + 8)'),'5')} = ${ANS('6')}`)+EQ(`ȳ = ${FR(CT('(35 + 37 + 39 + 41 + 48)'),'5')} = ${ANS('40')}`),CALC('(35+37+39+41+48)÷5','40'))}
-${STEP(3,'(c) Describe r','r = 0.85 is given.',`<p class="say">Strong positive linear correlation.</p>`)}
-${STEP(4,'(d) Slope, intercept, line','b first, then a.',EQ(`b = 0.85 × ${FR('5','2')} = ${V('2.125')}`)+EQ(`a = 40 − 2.125 × 6 = ${V('27.25')}`)+EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),CALC('40−2.125×6','27.25'))}
-${STEP(5,'(e) Predict and residual','',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`)+EQ(`x = 8: ŷ = 44.25 · e = 48 − 44.25 = ${ANS('3.75')}`)+`<p class="sm">Positive residual: the shop sold more than predicted (point above the line).</p>`,SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
-${STEP(6,'(f) r²','',EQ(`r² = 0.85² = ${ANS('0.7225')}`)+`<p class="say">72.25% of the variation in weekly sales is explained by advertising spend.</p>`,CALC('0.85²','0.7225'))}
-${STEP(7,'(g) x = 20?','',`<p class="say">No: 20 is far outside the data range (3 to 8). This is extrapolation.</p>`)}
+<ol type="a"><li>Draw the scatterplot. <b>(2)</b></li><li>Find x̄ and ȳ. <b>(1)</b></li><li>Find the slope b. <b>(1.5)</b></li><li>Find the intercept a. <b>(1.5)</b></li><li>Write the regression line. <b>(1)</b></li><li>Predict sales for an advertising spend of AED 5,000. <b>(1.5)</b></li><li>Find r² and interpret it. <b>(1.5)</b></li></ol></div>
+${STEP(1,'(a) Scatterplot · 2 marks','Name and units on both axes; one point per pair.','',SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],null,'Advertising (AED k)','Sales (AED k)'))}
+${STEP(2,'(b) Means · 1 mark','Add, then divide by n = 5.',EQ(`x̄ = ${FR(CT('(3 + 5 + 7 + 7 + 8)'),'5')} = ${ANS('6')}`)+EQ(`ȳ = ${FR(CT('(35 + 37 + 39 + 41 + 48)'),'5')} = ${ANS('40')}`),CALC('(35+37+39+41+48)÷5','40'))}
+${STEP(3,'(c) Slope · 1.5 marks','r, s<sub>x</sub>, s<sub>y</sub> are given.',EQ(`b = 0.85 × ${FR('5','2')} = ${ANS('2.125')}`),CALC('0.85×5÷2','2.125'))}
+${STEP(4,'(d) Intercept · 1.5 marks','Multiply b × x̄ first.',EQ(`a = 40 − 2.125 × 6 = ${ANS('27.25')}`),CALC('40−2.125×6','27.25'))}
+${STEP(5,'(e) Regression line · 1 mark','',EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
+${STEP(6,'(f) Predict · 1.5 marks','x = 5 (AED 5,000).',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`),CALC('27.25+2.125×5','37.875'))}
+${STEP(7,'(g) r² · 1.5 marks','',EQ(`r² = 0.85² = ${ANS('0.7225')}`)+`<p class="say">72.25% of the variation in weekly sales is explained by advertising spend.</p>`,CALC('0.85²','0.7225'))}
 ${MIS('a = ȳ − b × x̄ typed as 40 − 2.125 then × 6','Multiply first: 40 − (2.125 × 6) = 27.25')}`});
 
 const EXTRA=`
