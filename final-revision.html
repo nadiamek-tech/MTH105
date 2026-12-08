@@ -27,7 +27,7 @@
 <script src="assets/casio.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/board-answers.js"></script>
-<script src="assets/kb.js?v=202612070945"></script>
+<script src="assets/kb.js?v=202612081410"></script>
 <script src="assets/search-index.js"></script>
 <script src="assets/assistant.js"></script>
 <script src="assets/site.js"></script>
@@ -113,13 +113,13 @@ ${STEP(2,'Standard error','',EQ(`SE = ${FR('7','√49')} = ${FR('7','7')} = ${V(
 ${STEP(3,'Margin of error','',EQ(`E = 1.645 × 1 = ${V('1.645')}`))}
 ${STEP(4,'The interval','Lower on the left, upper on the right.',EQ(`42 − 1.645 &lt; μ &lt; 42 ${CT('+')} 1.645`)+EQ(`90% CI: ${ANS('(40.355 , 43.645)')} min`),CALC('42+1.645','43.645'))}
 ${STEP(5,'(b) Interpret','About the mean of ALL trips, with units.',`<p class="say">We are 90% confident that the mean time of all bus trips is between 40.355 and 43.645 minutes.</p>`)}
-<h3 class="exh">Solved exercise 2 · Sampling (interpretation)</h3>
-<div class="ex">Students' daily commute times have μ = 35 min and σ = 12 min. Samples of n = 36 students are taken.<ol type="a"><li>What is the mean of the sample means?</li><li>Find the standard error.</li><li>Is x̄ approximately normal? Why?</li><li>What happens to the SE if n = 144?</li><li>One sample gives x̄ = 33. Is 33 a parameter or a statistic?</li></ol></div>
-${STEP(1,'(a) Centre','',EQ(`μ<sub>x̄</sub> = μ = ${ANS('35')} min`))}
-${STEP(2,'(b) Standard error','',EQ(`SE = ${FR('12','√36')} = ${FR('12','6')} = ${ANS('2')} min`),CALC('12÷√(36)','2'))}
-${STEP(3,'(c) Shape','',`<p class="say">Yes: n = 36 ≥ 30, so by the Central Limit Theorem x̄ is approximately normal.</p>`)}
-${STEP(4,'(d) Larger sample','',EQ(`SE = ${FR('12','√144')} = ${ANS('1')}`)+`<p class="say">Larger sample → smaller SE: the sample means are closer to μ.</p>`)}
-${STEP(5,'(e) Parameter or statistic?','',`<p class="say">x̄ = 33 comes from a sample: it is a <b>statistic</b>. μ = 35 is a <b>parameter</b>.</p>`)}
+<h3 class="exh">Solved exercise 2 · Sampling (theory)</h3>
+<div class="ex">Answer in one or two sentences each.<ol type="a"><li>Define a parameter and a statistic.</li><li>What is the sampling distribution of x̄?</li><li>What does the Central Limit Theorem say?</li><li>What happens to the spread of x̄ when n increases?</li><li>The mean GPA of all students is 3.1; a survey of 50 students finds 2.9. Which is the parameter?</li></ol></div>
+${STEP(1,'(a) Parameter and statistic','',`<p class="say">A parameter describes the whole population and is fixed (μ, σ). A statistic comes from a sample and changes from sample to sample (x̄, s).</p>`)}
+${STEP(2,'(b) Sampling distribution','',`<p class="say">The distribution of the values of x̄ from all possible samples of the same size n.</p>`)}
+${STEP(3,'(c) Central Limit Theorem','',`<p class="say">When n ≥ 30, x̄ is approximately normal whatever the shape of the population, with mean μ and SE = σ ÷ √n.</p>`)}
+${STEP(4,'(d) Larger n','',`<p class="say">The spread (SE = σ ÷ √n) gets smaller: the sample means are closer to μ.</p>`)}
+${STEP(5,'(e) Which is which?','',`<p class="say">3.1 (all students) is the <b>parameter</b>; 2.9 (sample of 50) is a <b>statistic</b>.</p>`)}
 ${MIS('“90% of trips take between 40.355 and 43.645 min”','The interval is about the <b>mean</b> μ, not each trip')}`});
 
 /* ---------- Part 3 · Chi-square (CLO 4 · 7 marks) ---------- */

@@ -39,9 +39,9 @@ ans:[A('Exercise 1',[
 P.part2={t:'Part 2 · Confidence interval and sampling',m:'CLO 3 · 5 marks',
 rev:REV([
  ['Confidence interval: formulas',FM(`SE = ${FR('σ','√n')} &nbsp;&nbsp; E = z* × SE`)+FM('x̄ − E &lt; μ &lt; x̄ + E')+TB(['Confidence','90%','95%','99%'],[['z*','1.645','1.96','2.576']])+'<p class="sm">Interpret: “We are 95% confident that the mean … of all … is between … and …”. Always about the mean μ, with units.</p>'],
- ['Sampling: the ideas',TB(['Word','Meaning'],[['Parameter','describes the population (μ, σ); fixed'],['Statistic','from a sample (x̄, s); changes from sample to sample'],['μ<sub>x̄</sub> = μ','the sample means centre on the population mean'],['SE = σ ÷ √n','the spread of x̄; a larger n gives a smaller SE'],['CLT','n ≥ 30 → x̄ is approximately normal']])]]),
+ ['Sampling: theory (no calculation in the final)',TB(['Word','Meaning'],[['Parameter','describes the population (μ, σ); fixed'],['Statistic','from a sample (x̄, s); changes from sample to sample'],['μ<sub>x̄</sub> = μ','the sample means centre on the population mean'],['SE = σ ÷ √n','the spread of x̄; a larger n gives a smaller SE'],['CLT','n ≥ 30 → x̄ is approximately normal']])]]),
 ex:[Q('Exercise 1 · Bus trips','3 marks','<p>49 bus trips take on average x̄ = 42 minutes. σ = 7 minutes.</p>',['Find the standard error and the margin of error for a 90% confidence interval.','Find the 90% confidence interval for the mean trip time.','Interpret it.']),
- Q('Exercise 2 · Commute times','2 marks','<p>Students’ daily commute times have μ = 35 minutes and σ = 12 minutes. Samples of n = 36 students are taken.</p>',['What is the mean of the sample means?','Find the standard error.','Is x̄ approximately normal? Why?','What happens to the SE if n = 144?','One sample gives x̄ = 33. Is 33 a parameter or a statistic?'])],
+ Q('Exercise 2 · Sampling (theory)','2 marks','<p>Answer in one or two sentences each.</p>',['Define a parameter and a statistic. Give one example of each.','What is the sampling distribution of x̄?','What does the Central Limit Theorem say? When can we use it?','What happens to the spread of x̄ when the sample size increases? Why?','A university reports that the mean GPA of all its students is 3.1. A survey of 50 students finds a mean GPA of 2.9. Which number is the parameter and which is the statistic?'])],
 ans:[A('Exercise 1',[
  ['Data','x̄ = 42 · σ = 7 · n = 49 · 90% → z* = 1.645'],
  ['a)',EQ(`SE = ${FR('7','√49')} = ${FR('7','7')} = <b>1</b>`)+EQ('E = 1.645 × 1 = <b>1.645</b>')+CAL('7 ÷ √(49) = 1')],
@@ -49,11 +49,11 @@ ans:[A('Exercise 1',[
  ['c)',SAY('We are 90% confident that the mean time of all bus trips is between 40.355 and 43.645 minutes.')],
  ['Watch out','Not “90% of trips take …”: the interval is about the mean μ.']]),
  A('Exercise 2',[
- ['a)',EQ('μ<sub>x̄</sub> = μ = <b>35</b> minutes')],
- ['b)',EQ(`SE = ${FR('12','√36')} = ${FR('12','6')} = <b>2</b> minutes`)],
- ['c)',SAY('Yes: n = 36 ≥ 30, so by the Central Limit Theorem x̄ is approximately normal.')],
- ['d)',EQ(`SE = ${FR('12','√144')} = <b>1</b>`)+SAY('A larger sample gives a smaller SE: the sample means are closer to μ.')],
- ['e)',SAY('x̄ = 33 comes from a sample: a <b>statistic</b>. μ = 35 is a parameter.')]])]};
+ ['a)',SAY('A <b>parameter</b> describes the whole population and is fixed, e.g. μ or σ. A <b>statistic</b> is calculated from a sample and changes from sample to sample, e.g. x̄ or s.')],
+ ['b)',SAY('The distribution of the values of x̄ from all possible samples of the same size n.')],
+ ['c)',SAY('When n ≥ 30, x̄ is approximately normal whatever the shape of the population, with mean μ and standard error σ ÷ √n.')],
+ ['d)',SAY('The spread gets smaller: SE = σ ÷ √n, so a larger n gives a smaller SE and the sample means are closer to μ.')],
+ ['e)',SAY('3.1 describes all students: <b>parameter</b>. 2.9 comes from a sample of 50: <b>statistic</b>.')]])]};
 
 /* ---------- Part 3 ---------- */
 P.part3={t:'Part 3 · Chi-square test of independence',m:'CLO 4 · 7 marks',
