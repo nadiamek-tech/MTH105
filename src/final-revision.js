@@ -42,7 +42,7 @@ const SCAT=(xs,ys,xr,yr,ln,xl,yl)=>{const W=300,H=190,L=40,B=30,X=x=>L+(x-xr[0])
   return `<svg class="scat" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scatterplot">${g}</svg>`;};
 
 /* ---------- Part 1 · Binomial and normal (CLO 2 · 8 marks) ---------- */
-CH.push({id:'part1',wk:'Part 1 · CLO 2 · 8 marks',t:'Binomial and normal distributions',href:'week-07.html',pdf:'downloads/MTH105-Final-Part1-Binomial-Normal.pdf',html:`
+CH.push({id:'part1',wk:'Part 1 · CLO 2 · 8 marks',t:'Binomial and normal distributions',href:'week-07.html',pdf:'downloads/MTH105-Final-Part1-Binomial-Normal.pdf?v=2',html:`
 ${BOX('what','Binomial · when?',`<div class="four"><div>① Fixed number of trials <b>n</b></div><div>② Only 2 outcomes</div><div>③ Same <b>p</b> every trial</div><div>④ Trials independent</div></div>`)}
 ${BOX('fm','Binomial · formulas',`<div class="fgrid">${EQ(`P(X = x) = ${V('nCx')} · ${V('p','v2')}<sup>x</sup> · ${V('q','v3')}<sup>n − x</sup>`)}${EQ(`q = 1 − p`)}${EQ(`μ = n · p`)}${EQ(`σ = √${CT('(n · p · q)')}`)}</div>
  <div class="which"><div><b>Exactly x</b>formula once</div><div><b>At least 1</b>1 − P(X = 0)</div><div><b>At most 1</b>P(X = 0) + P(X = 1)</div></div>${KEYS(['5','SHIFT','÷ nCr','2','='],'10')}`)}
@@ -65,7 +65,7 @@ ${STEP(4,'(c) Between 18 and 23','Two z-scores, then big − small.',EQ(`z = ${F
 ${MIS('No brackets: 23 − 20 ÷ 2.5 = 15','Brackets: (23 − 20) ÷ 2.5 = 1.20')}`});
 
 /* ---------- Part 2 · CI and sampling (CLO 3 · 5 marks) ---------- */
-CH.push({id:'part2',wk:'Part 2 · CLO 3 · 5 marks',t:'Confidence interval and sampling',href:'week-11.html',pdf:'downloads/MTH105-Final-Part2-CI-Sampling.pdf',html:`
+CH.push({id:'part2',wk:'Part 2 · CLO 3 · 5 marks',t:'Confidence interval and sampling',href:'week-11.html',pdf:'downloads/MTH105-Final-Part2-CI-Sampling.pdf?v=2',html:`
 ${BOX('fm','Confidence interval · formulas',`<div class="fgrid">${EQ(`SE = ${FR('σ','√n')}`)}${EQ(`E = z* × SE`)}${EQ(`x̄ − E &lt; μ &lt; x̄ + E`)}</div>
  <div class="tw"><table class="ct"><tr><th>Confidence</th><th>90%</th><th>95%</th><th>99%</th></tr><tr><th>z*</th><td>1.645</td><td>1.96</td><td>2.576</td></tr></table></div>`)}
 ${BOX('kw','Sampling · the ideas',WORDS([['Parameter','describes the population (μ, σ); fixed'],['Statistic','from a sample (x̄, s); changes from sample to sample'],['μ<sub>x̄</sub> = μ','sample means centre on the population mean'],['SE = σ ÷ √n','spread of x̄; larger n → smaller SE'],['CLT','n ≥ 30 → x̄ is approximately normal']]))}
@@ -86,7 +86,7 @@ ${STEP(5,'(e) Which is which?','',`<p class="say">3.1 (all students) is the <b>p
 ${MIS('“90% of trips take between 40.355 and 43.645 min”','The interval is about the <b>mean</b> μ, not each trip')}`});
 
 /* ---------- Part 3 · Chi-square (CLO 4 · 7 marks) ---------- */
-CH.push({id:'part3',wk:'Part 3 · CLO 4 · 7 marks',t:'Chi-square test of independence',href:'week-12.html',pdf:'downloads/MTH105-Final-Part3-Chi-square.pdf',html:`
+CH.push({id:'part3',wk:'Part 3 · CLO 4 · 7 marks',t:'Chi-square test of independence',href:'week-12.html',pdf:'downloads/MTH105-Final-Part3-Chi-square.pdf?v=2',html:`
 ${BOX('fm','The 5 steps and the formulas',`<div class="read five"><div><b>1</b>H₀ and H₁</div><div><b>2</b>α, df, χ² critical</div><div><b>3</b>Expected table</div><div><b>4</b>χ² calculated</div><div><b>5</b>Decision</div></div>
  <div class="fgrid">${EQ(`df = ${CT('(rows − 1)(columns − 1)')}`)}${EQ(`E = ${FR('row total × column total','grand total')}`)}${EQ(`χ² = Σ ${FR('(O − E)²','E')}`)}</div>`)}
 ${BOX('get','Critical values (α = 0.05)',`<div class="tw"><table class="ct"><tr><th>df</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>χ² critical</th><td>3.841</td><td>5.991</td><td>7.815</td><td>9.488</td></tr></table></div><p class="sm">In exams, the critical value is sometimes given in the question.</p>`)}
@@ -108,21 +108,21 @@ ${STEP(5,'Decision','',DECIDE('0.794 vs 3.841','calculated &lt; critical → fai
 ${MIS('df = n − 1 = 99','df = (rows − 1)(columns − 1) = 1')}`});
 
 /* ---------- Part 4 · Regression (CLO 5 · 10 marks) ---------- */
-CH.push({id:'part4',wk:'Part 4 · CLO 5 · 10 marks',t:'Correlation and regression',href:'week-14.html',pdf:'downloads/MTH105-Final-Part4-Regression.pdf',html:`
-${BOX('what','In the final · 10 marks',`<div class="read five"><div><b>2</b>Scatterplot</div><div><b>1</b>x̄ and ȳ</div><div><b>1.5 + 1.5</b>b, then a</div><div><b>1</b>ŷ = a + bx</div><div><b>1.5 + 1.5</b>Predict · r²</div></div>`)}
+CH.push({id:'part4',wk:'Part 4 · CLO 5 · 10 marks',t:'Correlation and regression',href:'week-14.html',pdf:'downloads/MTH105-Final-Part4-Regression.pdf?v=2',html:`
+${BOX('what','In the final',`<div class="read five"><div><b>1</b>Scatterplot</div><div><b>2</b>x̄ and ȳ</div><div><b>3</b>b, then a</div><div><b>4</b>ŷ = a + bx</div><div><b>5</b>Predict · r²</div></div>`)}
 ${BOX('fm','Formulas, in order · r, s<sub>x</sub>, s<sub>y</sub> are given',`<div class="fgrid">${EQ(`x̄ = ${FR('Σx','n')}`)}${EQ(`ȳ = ${FR('Σy','n')}`)}${EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)}${EQ(`a = ȳ − b · x̄`)}${EQ(`ŷ = a + bx`)}${EQ(`e = y − ŷ`)}</div>`)}
 ${BOX('kw','Interpret',WORDS([['r','strength: 0.7–1 strong, 0.4–0.7 moderate, below 0.4 weak'],['r²','% of the variation in y explained by the line'],['e','positive: point above the line']]))}
 ${BOX('chk','Cautions',`<div class="four"><div>Predict only <b>inside</b> the x-range</div><div>Correlation is <b>not causation</b></div><div>r: <b>linear</b> trends only</div><div>Outliers pull the line</div></div>`)}
 <h3 class="exh">Solved exercise · One full question</h3>
 <div class="ex">A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).${CTB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])}Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5
-<ol type="a"><li>Draw the scatterplot. <b>(2)</b></li><li>Find x̄ and ȳ. <b>(1)</b></li><li>Find the slope b. <b>(1.5)</b></li><li>Find the intercept a. <b>(1.5)</b></li><li>Write the regression line. <b>(1)</b></li><li>Predict sales for an advertising spend of AED 5,000. <b>(1.5)</b></li><li>Find r² and interpret it. <b>(1.5)</b></li></ol></div>
-${STEP(1,'(a) Scatterplot · 2 marks','Name and units on both axes; one point per pair.','',SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],null,'Advertising (AED k)','Sales (AED k)'))}
-${STEP(2,'(b) Means · 1 mark','Add, then divide by n = 5.',EQ(`x̄ = ${FR(CT('(3 + 5 + 7 + 7 + 8)'),'5')} = ${ANS('6')}`)+EQ(`ȳ = ${FR(CT('(35 + 37 + 39 + 41 + 48)'),'5')} = ${ANS('40')}`),CALC('(35+37+39+41+48)÷5','40'))}
-${STEP(3,'(c) Slope · 1.5 marks','r, s<sub>x</sub>, s<sub>y</sub> are given.',EQ(`b = 0.85 × ${FR('5','2')} = ${ANS('2.125')}`),CALC('0.85×5÷2','2.125'))}
-${STEP(4,'(d) Intercept · 1.5 marks','Multiply b × x̄ first.',EQ(`a = 40 − 2.125 × 6 = ${ANS('27.25')}`),CALC('40−2.125×6','27.25'))}
-${STEP(5,'(e) Regression line · 1 mark','',EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
-${STEP(6,'(f) Predict · 1.5 marks','x = 5 (AED 5,000).',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`),CALC('27.25+2.125×5','37.875'))}
-${STEP(7,'(g) r² · 1.5 marks','',EQ(`r² = 0.85² = ${ANS('0.7225')}`)+`<p class="say">72.25% of the variation in weekly sales is explained by advertising spend.</p>`,CALC('0.85²','0.7225'))}
+<ol type="a"><li>Draw the scatterplot.</li><li>Find x̄ and ȳ.</li><li>Find the slope b.</li><li>Find the intercept a.</li><li>Write the regression line.</li><li>Predict sales for an advertising spend of AED 5,000.</li><li>Find r² and interpret it.</li></ol></div>
+${STEP(1,'(a) Scatterplot','Name and units on both axes; one point per pair.','',SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],null,'Advertising (AED k)','Sales (AED k)'))}
+${STEP(2,'(b) Means','Add, then divide by n = 5.',EQ(`x̄ = ${FR(CT('(3 + 5 + 7 + 7 + 8)'),'5')} = ${ANS('6')}`)+EQ(`ȳ = ${FR(CT('(35 + 37 + 39 + 41 + 48)'),'5')} = ${ANS('40')}`),CALC('(35+37+39+41+48)÷5','40'))}
+${STEP(3,'(c) Slope','r, s<sub>x</sub>, s<sub>y</sub> are given.',EQ(`b = 0.85 × ${FR('5','2')} = ${ANS('2.125')}`),CALC('0.85×5÷2','2.125'))}
+${STEP(4,'(d) Intercept','Multiply b × x̄ first.',EQ(`a = 40 − 2.125 × 6 = ${ANS('27.25')}`),CALC('40−2.125×6','27.25'))}
+${STEP(5,'(e) Regression line','',EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
+${STEP(6,'(f) Predict','x = 5 (AED 5,000).',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`),CALC('27.25+2.125×5','37.875'))}
+${STEP(7,'(g) r²','',EQ(`r² = 0.85² = ${ANS('0.7225')}`)+`<p class="say">72.25% of the variation in weekly sales is explained by advertising spend.</p>`,CALC('0.85²','0.7225'))}
 ${MIS('a = ȳ − b × x̄ typed as 40 − 2.125 then × 6','Multiply first: 40 − (2.125 × 6) = 27.25')}`});
 
 const EXTRA=`
@@ -227,7 +227,7 @@ body.q2l{background:var(--bg);--c1:#1F63B5;--c2:#B5651D;--c3:#7c3aed;--cg:#15803
   cover.innerHTML=`<div class="ql-top"><span>MTH 105 · Introduction to Statistics</span><span>Fall 2026 · Nadia</span></div>
     <h1>Final exam · Revision</h1><p>Four parts, like the final: brief revision · formulas · solved exercises</p>
     <ol class="ql-toc">${CH.map(w=>`<li><a href="#${w.id}"><small>${w.wk}</small>${w.t}</a></li>`).join('')}</ol>
-    <div class="ql-dl">${CH.map((w,i)=>`<a class="btn ghost" href="${w.pdf}" download>Part ${i+1} PDF</a>`).join('')}<a class="btn" href="downloads/MTH105-Final-Revision-All.pdf" download>All parts in one PDF</a><a class="btn" href="downloads/MTH105-Final-Exercises.pdf" download>All exercises (to solve) PDF</a></div><div class="ql-tools"><button type="button" class="btn ghost" id="pr">Print this page</button></div>`;
+    <div class="ql-dl">${CH.map((w,i)=>`<a class="btn ghost" href="${w.pdf}" download>Part ${i+1} PDF</a>`).join('')}<a class="btn" href="downloads/MTH105-Final-Revision-All.pdf?v=2" download>All parts in one PDF</a><a class="btn" href="downloads/MTH105-Final-Exercises.pdf?v=2" download>All exercises (to solve) PDF</a></div><div class="ql-tools"><button type="button" class="btn ghost" id="pr">Print this page</button></div>`;
   main.appendChild(cover);
   cover.querySelector('#pr').addEventListener('click',()=>window.print());
   const only=new URLSearchParams(location.search).get('part');

@@ -27,7 +27,7 @@
 <script src="assets/casio.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/board-answers.js"></script>
-<script src="assets/kb.js?v=202612081455"></script>
+<script src="assets/kb.js?v=202612081500"></script>
 <script src="assets/search-index.js"></script>
 <script src="assets/assistant.js"></script>
 <script src="assets/site.js"></script>
@@ -123,12 +123,12 @@ ans:[A('Exercise 1',[
 /* ---------- Part 4 ---------- */
 P.part4={t:'Part 4 · Correlation and regression',m:'CLO 5 · 10 marks',
 rev:REV([
- ['In the final: data table, r, s<sub>x</sub> and s<sub>y</sub> given',TB(['Step','Marks'],[['Draw the scatterplot','2'],['x̄ and ȳ','1'],['Slope b','1.5'],['Intercept a','1.5'],['Regression line ŷ = a + bx','1'],['Predict','1.5'],['r² and interpret','1.5'],['Total','10']])],
+ ['In the final: data table, r, s<sub>x</sub> and s<sub>y</sub> given','<ol class="five"><li>Draw the scatterplot</li><li>x̄ and ȳ</li><li>Slope b</li><li>Intercept a</li><li>Regression line ŷ = a + bx</li><li>Predict</li><li>r² and interpret</li></ol>'],
  ['Draw a scatterplot','<p>x on the horizontal axis, y on the vertical axis · title both axes with names and units · even scales · one point per pair.</p>'],
  ['Formulas, in order',FM(`${'x̄'} = ${FR('Σx','n')} &nbsp;&nbsp; ȳ = ${FR('Σy','n')}`)+FM(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)+FM('a = ȳ − b · x̄')+FM('ŷ = a + bx')+FM('r² = r × r')],
  ['Interpret r²','<p>“r² × 100 % of the variation in <i>y</i> is explained by the regression line (by <i>x</i>).”</p>'],
  ['Cautions','<p>Predict only inside the x-range (no extrapolation) · correlation is not causation · r measures linear trends only.</p>']]),
-ex:[Q('Exercise 1 · Advertising and sales','10 marks','<p>A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).</p>'+TB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])+'<p>Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5</p>',['Draw the scatterplot. <b>(2 marks)</b>', 'Find x̄ and ȳ. <b>(1 mark)</b>', 'Find the slope b. <b>(1.5 marks)</b>', 'Find the intercept a. <b>(1.5 marks)</b>', 'Write the regression line. <b>(1 mark)</b>','Predict the weekly sales for an advertising spend of AED 5,000. <b>(1.5 marks)</b>','Find r² and interpret it. <b>(1.5 marks)</b>'])],
+ex:[Q('Exercise 1 · Advertising and sales','10 marks','<p>A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).</p>'+TB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])+'<p>Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5</p>',['Draw the scatterplot.', 'Find x̄ and ȳ.', 'Find the slope b.', 'Find the intercept a.', 'Write the regression line.','Predict the weekly sales for an advertising spend of AED 5,000.','Find r² and interpret it.'])],
 ans:[A('Exercise 1',[
  ['a)',SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[2,3,4,5,6,7,8,9],[30,35,40,45,50],'Advertising (AED thousand)','Sales (AED thousand)')+'<p class="sm">Title both axes with names and units; one point per pair.</p>'],
  ['b)',EQ(`x̄ = ${FR('(3 + 5 + 7 + 7 + 8)','5')} = ${FR('30','5')} = <b>6</b>`)+EQ(`ȳ = ${FR('(35 + 37 + 39 + 41 + 48)','5')} = ${FR('200','5')} = <b>40</b>`)],
