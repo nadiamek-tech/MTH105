@@ -27,7 +27,7 @@
 <script src="assets/casio.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/board-answers.js"></script>
-<script src="assets/kb.js?v=202612081410"></script>
+<script src="assets/kb.js?v=202612081440"></script>
 <script src="assets/search-index.js"></script>
 <script src="assets/assistant.js"></script>
 <script src="assets/site.js"></script>
@@ -147,17 +147,17 @@ ${MIS('df = n − 1 = 99','df = (rows − 1)(columns − 1) = 1')}`});
 /* ---------- Part 4 · Regression (CLO 5 · 10 marks) ---------- */
 CH.push({id:'part4',wk:'Part 4 · CLO 5 · 10 marks',t:'Correlation and regression',href:'week-14.html',pdf:'downloads/MTH105-Final-Part4-Regression.pdf',html:`
 ${BOX('what','Describe a scatterplot',`<p><b>Trend</b> (positive, negative, none) · <b>strength</b> (little scatter = strong) · <b>shape</b> (linear or curved). In context, with “tend to”.</p>`)}
-${BOX('fm','Formulas, in order',`<div class="fgrid">${EQ(`z = ${FR('x − x̄','s')}`)}${EQ(`r = ${FR('Σ z<sub>x</sub> · z<sub>y</sub>','n − 1')}`)}${EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)}${EQ(`a = ȳ − b · x̄`)}${EQ(`ŷ = a + bx`)}${EQ(`e = y − ŷ`)}</div>`)}
-${BOX('kw','Interpret',WORDS([['r','strength: 0.7–1 strong, 0.4–0.7 moderate, below 0.4 weak'],['b','change in ŷ for each 1-unit increase in x'],['a','ŷ when x = 0 (only if x = 0 makes sense)'],['r²','% of the variation in y explained by the line'],['e','positive: point above the line']]))}
+${BOX('fm','Formulas, in order · r, s<sub>x</sub>, s<sub>y</sub> are given',`<div class="fgrid">${EQ(`x̄ = ${FR('Σx','n')}`)}${EQ(`ȳ = ${FR('Σy','n')}`)}${EQ(`b = r × ${FR('s<sub>y</sub>','s<sub>x</sub>')}`)}${EQ(`a = ȳ − b · x̄`)}${EQ(`ŷ = a + bx`)}${EQ(`e = y − ŷ`)}</div>`)}
+${BOX('kw','Interpret',WORDS([['r','strength: 0.7–1 strong, 0.4–0.7 moderate, below 0.4 weak'],['r²','% of the variation in y explained by the line'],['e','positive: point above the line']]))}
 ${BOX('chk','Cautions',`<div class="four"><div>Predict only <b>inside</b> the x-range</div><div>Correlation is <b>not causation</b></div><div>r: <b>linear</b> trends only</div><div>Outliers pull the line</div></div>`)}
 <h3 class="exh">Solved exercise · One full question</h3>
-<div class="ex">A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).${CTB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])}x̄ = 6, s<sub>x</sub> = 2 · ȳ = 40, s<sub>y</sub> = 5
-<ol type="a"><li>Draw the scatterplot and describe it.</li><li>Find r.</li><li>Find b, a and the regression line.</li><li>Interpret the slope and the intercept.</li><li>Predict sales for an advertising spend of AED 5,000; find the residual for x = 8.</li><li>Find r² and interpret it.</li><li>Should the line be used for x = 20?</li></ol></div>
+<div class="ex">A shop records its weekly advertising spend x (AED thousand) and its weekly sales y (AED thousand).${CTB(['x','3','5','7','7','8'],[['y','35','37','39','41','48']])}Given: r = 0.85, s<sub>x</sub> = 2, s<sub>y</sub> = 5
+<ol type="a"><li>Draw the scatterplot and describe it.</li><li>Find x̄ and ȳ.</li><li>Describe the correlation.</li><li>Find b, a and the regression line.</li><li>Predict sales for an advertising spend of AED 5,000; find the residual for x = 8.</li><li>Find r² and interpret it.</li><li>Should the line be used for x = 20?</li></ol></div>
 ${STEP(1,'(a) Scatterplot','',`<p class="say">Shops that spend more on advertising <b>tend to</b> sell more: positive, strong, linear.</p>`,SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],null,'Advertising (AED k)','Sales (AED k)'))}
-${STEP(2,'(b) z-scores and r','z = (value − mean) ÷ SD, then multiply each pair.',CTB(['x','y','z<sub>x</sub>','z<sub>y</sub>','z<sub>x</sub> · z<sub>y</sub>'],[['3','35','−1.5','−1','1.5'],['5','37','−0.5','−0.6','0.3'],['7','39','0.5','−0.2','−0.1'],['7','41','0.5','0.2','0.1'],['8','48','1','1.6','1.6'],['','','','Σ','<b>3.4</b>']])+EQ(`r = ${FR('3.4','5 − 1')} = ${ANS('0.85')}`),CALC('3.4÷4','0.85'))}
-${STEP(3,'(c) Slope, intercept, line','b first, then a.',EQ(`b = 0.85 × ${FR('5','2')} = ${V('2.125')}`)+EQ(`a = 40 − 2.125 × 6 = ${V('27.25')}`)+EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),CALC('40−2.125×6','27.25'))}
-${STEP(4,'(d) Interpret','',`<p class="say">Slope: each extra AED 1,000 of advertising adds about AED 2,125 to predicted weekly sales.</p><p class="say">Intercept: x = 0 is outside the data (3 to 8), so a = 27.25 has no reliable meaning here.</p>`)}
-${STEP(5,'(e) Predict and residual','',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`)+EQ(`x = 8: ŷ = 27.25 ${CT('+')} 2.125(8) = 44.25 · e = 48 − 44.25 = ${ANS('3.75')}`)+`<p class="sm">Positive residual: the shop sold more than predicted (point above the line).</p>`,SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
+${STEP(2,'(b) Means','Add, then divide by n = 5.',EQ(`x̄ = ${FR(CT('(3 + 5 + 7 + 7 + 8)'),'5')} = ${ANS('6')}`)+EQ(`ȳ = ${FR(CT('(35 + 37 + 39 + 41 + 48)'),'5')} = ${ANS('40')}`),CALC('(35+37+39+41+48)÷5','40'))}
+${STEP(3,'(c) Describe r','r = 0.85 is given.',`<p class="say">Strong positive linear correlation.</p>`)}
+${STEP(4,'(d) Slope, intercept, line','b first, then a.',EQ(`b = 0.85 × ${FR('5','2')} = ${V('2.125')}`)+EQ(`a = 40 − 2.125 × 6 = ${V('27.25')}`)+EQ(`${ANS('ŷ = 27.25 + 2.125x')}`),CALC('40−2.125×6','27.25'))}
+${STEP(5,'(e) Predict and residual','',EQ(`ŷ = 27.25 ${CT('+')} 2.125(5) = ${ANS('37.875')} → AED 37,875`)+EQ(`x = 8: ŷ = 44.25 · e = 48 − 44.25 = ${ANS('3.75')}`)+`<p class="sm">Positive residual: the shop sold more than predicted (point above the line).</p>`,SCAT([3,5,7,7,8],[35,37,39,41,48],[2,9],[30,50],[27.25,2.125],'Advertising (AED k)','Sales (AED k)'))}
 ${STEP(6,'(f) r²','',EQ(`r² = 0.85² = ${ANS('0.7225')}`)+`<p class="say">72.25% of the variation in weekly sales is explained by advertising spend.</p>`,CALC('0.85²','0.7225'))}
 ${STEP(7,'(g) x = 20?','',`<p class="say">No: 20 is far outside the data range (3 to 8). This is extrapolation.</p>`)}
 ${MIS('a = ȳ − b × x̄ typed as 40 − 2.125 then × 6','Multiply first: 40 − (2.125 × 6) = 27.25')}`});
