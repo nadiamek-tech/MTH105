@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=202610231305">
+<link rel="stylesheet" href="assets/stats.css?v=202610231305">
+<link rel="stylesheet" href="assets/site.css?v=202610231305">
+<link rel="stylesheet" href="assets/banner.css?v=202610231305">
+<style>:root{--wk:#C8102E;--wk-soft:rgba(200,16,46,.08);--wk-d:#FF7A7F;--wk-soft-d:rgba(255,122,127,.14)}</style>
+<title>MTH 105 · Lab Project</title>
+<link rel="stylesheet" href="assets/portal.css?v=202611181400">
+</head>
+<body>
+<div id="hub" data-cur="lab"></div>
+<main class="wrap">
+  <p style="margin:18px 0 0"><a class="pt-flag" href="lab.html">← Labs</a></p>
+  <h1 class="pg">Lab Project</h1>
+  <p class="lead">20% · Excel · in the computer lab · Nadia</p>
+  <div class="qz-rules"><div><small>Section 102</small><b>Wednesday 9 December</b></div><div><small>Section 101</small><b>Thursday 10 December</b></div><div><small>Time</small><b>2 hours, in your lab session</b></div><div><small>Submit</small><b>Save as Name_ID.xlsx · upload on Moodle</b></div></div>
+  <div class="qz-lock" id="lock"><b>Enter the password</b><p>Your professor gives it in the lab.</p>
+    <form id="unlock" autocomplete="off"><input id="pw" type="text" autocapitalize="characters" aria-label="Password" placeholder="Password" spellcheck="false"><button class="dl" type="submit">Open</button></form><p class="err" id="err" aria-live="polite"></p></div>
+  <div id="gl"></div>
+</main>
+<style>.qz-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}.qz-rules div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}.qz-rules small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.qz-lock{max-width:420px;margin:22px auto;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);text-align:center}.qz-lock p{color:var(--muted);margin:4px 0 12px}.qz-lock form{display:flex;gap:8px}.qz-lock input{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.err{color:#C8102E;min-height:1.2em}
+.lp-item{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px auto;max-width:720px;background:var(--surface)}.lp-item>div{flex:1;min-width:0}.lp-item b{font-size:1.05rem}.lp-item p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.lp-item .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:#217346;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dl{border:0;cursor:pointer;font:inherit;background:#217346;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}</style>
+<footer style="max-width:1100px;margin:0 auto;padding:18px 16px 30px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);text-align:center">This website is interactive course support. It does not replace classes, attendance or class activities.<br> <b>Nadia</b> · <a href="https://github.com/nadiamek-tech/MTH105">github.com/nadiamek-tech/MTH105</a></footer>
+<script src="assets/supports.js?v=202610231305"></script>
+<script src="assets/course.js?v=202611181430"></script>
+<script src="assets/site.js?v=202610231305"></script>
+<script src="assets/kb.js?v=202612081500"></script>
+<script src="assets/search-index.js?v=202610231305"></script>
+<script src="assets/assistant.js?v=202611181200"></script>
+<script src="assets/labproject-sealed.js?v=2"></script>
+<script>
+(function(){ const S=window.SEALED, enc=new TextEncoder(), b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const err=document.getElementById('err'), inp=document.getElementById('pw'), gl=document.getElementById('gl');
+  const dec=(k,x)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b64(x.iv)},k,b64(x.ct));
+  async function tryItem(base,it){ for(const x of it.wraps){ try{ const w=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(x.salt),iterations:S.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']); return await dec(w,x); }catch(e){} } return null; }
+  function card(it,raw){ const d=document.createElement('div'); d.className='lp-item'; d.innerHTML=`<div class="ic">X</div><div><b>${it.label}</b><p>${it.desc}</p></div><button class="dl" type="button">Download</button>`;
+    d.querySelector('button').addEventListener('click',async()=>{ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']); const url=URL.createObjectURL(new Blob([await dec(k,it.file)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); const a=document.createElement('a'); a.href=url; a.download=it.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); });
+    gl.appendChild(d); }
+  document.getElementById('unlock').addEventListener('submit',async e=>{ e.preventDefault();
+    if(!window.crypto||!crypto.subtle){ err.textContent='Please use an up-to-date browser (Chrome, Edge or Safari).'; return; }
+    err.textContent='Checking…'; const base=await crypto.subtle.importKey('raw',enc.encode(inp.value.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);
+    let n=0; gl.innerHTML=''; for(const it of S.items){ const raw=await tryItem(base,it); if(raw){ card(it,raw); n++; } }
+    err.textContent=n?'':'Wrong password. Try again.'; if(n) document.getElementById('lock').querySelector('b').textContent='Unlocked'; });
+})();
+</script>
+</body>
+</html>
